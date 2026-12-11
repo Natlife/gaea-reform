@@ -1,0 +1,7 @@
+node_modules/
+dist/
+tmp/
+.vercel/
+package-lock.json
+public/brand/licenses/
+public/brand/*.svg

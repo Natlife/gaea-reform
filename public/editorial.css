@@ -1,0 +1,341 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/brand/manrope-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('/brand/manrope-vietnamese.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9,
+    U+20AB;
+}
+@font-face {
+  font-family: Inter;
+  src: url('/brand/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('/brand/inter-vietnamese.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+1EA0-1EF9,
+    U+20AB;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f4ee;
+  color: #292b29;
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.8;
+}
+a {
+  color: #29483e;
+  text-underline-offset: 4px;
+}
+header,
+main,
+footer {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 6%;
+}
+header {
+  padding-top: 80px;
+  border-bottom: 1px solid #c1cbb9;
+}
+header > img {
+  width: 280px;
+  max-width: 100%;
+}
+h1,
+h2,
+h3 {
+  font-family: Manrope, Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  margin: 45px 0 20px;
+}
+h2 {
+  font-size: 2rem;
+  margin: 0 0 22px;
+}
+h3 {
+  font-size: 1.2rem;
+  margin: 25px 0 15px;
+}
+p,
+li {
+  font-size: 1rem;
+}
+small,
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+.label {
+  text-transform: uppercase;
+  color: #29483e;
+}
+section {
+  padding: 45px 0;
+  border-bottom: 1px solid #c1cbb9;
+}
+section:last-child {
+  border: 0;
+}
+.lead {
+  font-size: 1.25rem;
+  max-width: 760px;
+}
+.actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+.actions a,
+.actions button {
+  font: inherit;
+  font-size: 0.85rem;
+  background: #29483e;
+  color: #ede9df;
+  border: 0;
+  padding: 12px 20px;
+  text-decoration: none;
+  cursor: pointer;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 15px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid #c1cbb9;
+}
+th {
+  background: #ede9df;
+  font-weight: 600;
+}
+.table-wrap {
+  overflow: auto;
+}
+blockquote {
+  margin: 25px 0;
+  padding: 25px 30px;
+  background: #29483e;
+  color: #ede9df;
+  font-family: Manrope;
+  font-size: 1.35rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+.brand-logo {
+  background: #ede9df;
+  padding: 50px 30px;
+  display: flex;
+  justify-content: center;
+}
+.brand-logo img {
+  width: 100%;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 25px 0;
+}
+.swatches > div {
+  min-height: 170px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+.swatches strong {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.hero {
+  width: 100%;
+  margin: 25px 0;
+}
+.note {
+  font-size: 0.85rem;
+  color: #5a5d55;
+  border-left: 3px solid #b77b60;
+  padding-left: 18px;
+}
+.copy {
+  padding: 28px;
+  background: #ede9df;
+}
+.copy p {
+  margin: 0 0 16px;
+}
+.copy p:last-child {
+  margin: 0;
+}
+.pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  background: #c1cbb9;
+  padding: 4px 10px;
+}
+li {
+  margin-bottom: 10px;
+}
+footer {
+  font-size: 0.8rem;
+  color: #5a5d55;
+}
+code {
+  font-size: 0.85rem;
+  word-break: break-word;
+}
+.type-demo {
+  font: 500 2rem/1.4 Manrope;
+}
+.source-list {
+  word-break: break-word;
+}
+.source-list li {
+  font-size: 0.9rem;
+}
+.pattern {
+  margin: 20px 0;
+  background: #29483e;
+  color: #ede9df;
+  padding: 35px;
+  display: flex;
+  gap: 25px;
+}
+.pattern svg {
+  width: 80px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 25px;
+  margin-top: 30px;
+  font-size: 0.85rem;
+}
+@media (max-width: 650px) {
+  header,
+  main,
+  footer {
+    padding: 35px 6%;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  h2 {
+    font-size: 1.7rem;
+  }
+  .swatches {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .swatches > div {
+    min-height: 140px;
+  }
+  .swatches > div:last-child {
+    grid-column: span 2;
+  }
+  th,
+  td {
+    min-width: 130px;
+    padding: 12px 9px;
+  }
+  .pattern svg {
+    width: 50px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+  body {
+    background: white;
+    font-size: 10pt;
+  }
+  header,
+  main,
+  footer {
+    padding: 0;
+    max-width: none;
+  }
+  header {
+    padding-bottom: 20px;
+  }
+  .actions,
+  nav {
+    display: none;
+  }
+  section {
+    padding: 25px 0;
+  }
+  h1 {
+    font-size: 32pt;
+    margin-top: 20px;
+  }
+  h2 {
+    font-size: 21pt;
+  }
+  h3 {
+    font-size: 13pt;
+  }
+  p,
+  li,
+  td,
+  th {
+    font-size: 10pt;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  table,
+  .copy,
+  .brand-logo,
+  .swatches,
+  blockquote {
+    break-inside: avoid;
+  }
+  img {
+    max-height: 110mm;
+    object-fit: contain;
+  }
+  .grid {
+    gap: 20px;
+  }
+  a {
+    color: inherit;
+    word-break: break-word;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
