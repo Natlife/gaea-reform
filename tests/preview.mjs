@@ -25,7 +25,7 @@ for (const file of files) {
   assert.ok(actual.equals(expected), `Incorrect response bytes for ${path}`);
   assert.ok((await stat(file)).size > 0, `Empty file: ${path}`);
 }
-for (const query of ['/?lang=vi', '/?lang=de', '/?passport=sample&lang=en']) {
+for (const query of ['/?lang=vi', '/?lang=de', '/?passport=sample&lang=en&line=work']) {
   const response = await fetch(new URL(query, base));
   assert.equal(response.status, 200, query);
   assert.match(await response.text(), /id="root"/, query);

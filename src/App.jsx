@@ -1,44 +1,69 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
-import { copy, palette, sources } from './content.js';
-import { languages, getInitialLanguage, buildPassportUrl } from './lib/locale.js';
+import { copy, palette, sources, media, lineNames, fanpage } from './content.js';
+import {
+  languages,
+  lineIds,
+  getInitialLanguage,
+  getInitialProductLine,
+  buildPassportUrl,
+} from './lib/locale.js';
+import { useDialog } from './lib/useDialog.js';
 import { Symbol, Wordmark } from './components/Brand.jsx';
 import Tabs from './components/Tabs.jsx';
+import MaterialStudio from './components/MaterialStudio.jsx';
+import BriefDialog from './components/BriefDialog.jsx';
+
+function Photo({ item, alt, className = '', eager = false }) {
+  return (
+    <figure className={`photo ${className}`}>
+      <img
+        src={item.src}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : 'auto'}
+        width="1600"
+        height="1000"
+      />
+      <figcaption>
+        <a href={item.url} target="_blank" rel="noreferrer">
+          © {item.credit}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function App() {
   const [lang, setLang] = useState(() => getInitialLanguage(location.search));
   const [menu, setMenu] = useState(false),
-    [identity, setIdentity] = useState(0),
-    [pack, setPack] = useState(0),
-    [passportTab, setPassportTab] = useState(0),
+    [line, setLine] = useState(() => getInitialProductLine(location.search)),
+    [brandTab, setBrandTab] = useState(0),
     [notice, setNotice] = useState(''),
     [qr, setQr] = useState('');
-  const dialog = useRef(null),
-    opener = useRef(null),
-    timer = useRef(null);
-  const t = copy[lang],
-    li = languages.indexOf(lang);
-  const anchors = ['collection', 'story', 'passport', 'brand'];
-  function openPassport(event) {
-    opener.current = event?.currentTarget || null;
-    setPassportTab(0);
-    dialog.current.showModal();
-  }
-  function closePassport() {
-    dialog.current.close();
-  }
+  const [passportOpen, setPassportOpen] = useState(
+    () => new URLSearchParams(location.search).get('passport') === 'sample',
+  );
+  const [briefOpen, setBriefOpen] = useState(false),
+    [briefProject, setBriefProject] = useState(0);
+  const dialog = useDialog(passportOpen),
+    timer = useRef(null),
+    t = copy[lang];
+  const anchors = ['collections', 'collective', 'workshops', 'story', 'brand'];
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = `GAEA — Life, Reimagined. | ${lang.toUpperCase()}`;
+    document.querySelector('meta[name="description"]').content = t.heroIntro;
     const url = new URL(location.href);
     url.searchParams.set('lang', lang);
+    url.searchParams.set('line', lineIds[line]);
     history.replaceState(null, '', url);
     let active = true;
-    const target = buildPassportUrl(location.href, lang);
-    QRCode.toDataURL(target, {
+    setQr('');
+    QRCode.toDataURL(buildPassportUrl(location.href, lang, lineIds[line]), {
       width: 180,
-      margin: 1,
-      color: { dark: '#29483E', light: '#EDE9DF' },
+      margin: 2,
+      color: { dark: '#123234', light: '#F7F6F2' },
     })
       .then((data) => {
         if (active) setQr(data);
@@ -49,51 +74,50 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [lang]);
-  useEffect(() => {
-    if (new URLSearchParams(location.search).get('passport') === 'sample' && !dialog.current.open)
-      dialog.current.showModal();
-    return () => clearTimeout(timer.current);
-  }, []);
-  useEffect(() => {
-    const bodyLock = () => {
-      document.body.style.overflow = dialog.current?.open ? 'hidden' : '';
-    };
-    const el = dialog.current;
-    el.addEventListener('close', bodyLock);
-    const observer = new MutationObserver(bodyLock);
-    observer.observe(el, { attributes: true, attributeFilter: ['open'] });
-    bodyLock();
-    return () => {
-      observer.disconnect();
-      el.removeEventListener('close', bodyLock);
-      document.body.style.overflow = '';
-    };
-  }, []);
+  }, [lang, line, t.heroIntro]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  function notify(message) {
+    setNotice(message);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setNotice(''), 3500);
+  }
+  function openBrief(project = 0) {
+    setPassportOpen(false);
+    setBriefProject(project);
+    setBriefOpen(true);
+  }
   async function copyHex(hex) {
     try {
       await navigator.clipboard.writeText(hex);
-      setNotice(`${t.copied}: ${hex}`);
+      notify(`${t.copied}: ${hex}`);
     } catch {
-      setNotice(`${t.copyFailed} ${hex}`);
+      notify(`${t.copyFailed}: ${hex}`);
     }
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setNotice(''), 3500);
+  }
+  function exploreLine(index) {
+    setLine(index);
+    document.getElementById(index === 2 ? 'collective' : 'studio').scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
   }
   return (
     <>
       <a className="skip-link" href="#main">
-        {lang === 'vi' ? 'Đến nội dung' : lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}
+        {t.skip}
       </a>
-      <div className="announcement">{t.concept}</div>
-      <header className="header">
-        <a href="#" aria-label="GAEA home">
-          <Wordmark />
+      <div className="announcement">{t.announcement}</div>
+      <header className="site-header">
+        <a href="#" className="header-brand" aria-label="GAEA">
+          <Wordmark symbol />
         </a>
-        <nav id="main-navigation" aria-label="Main" className={menu ? 'nav open' : 'nav'}>
-          {t.nav.map((n, i) => (
-            <a key={n} href={`#${anchors[i]}`} onClick={() => setMenu(false)}>
-              {n}
+        <nav
+          id="main-navigation"
+          aria-label={t.menu}
+          className={menu ? 'main-nav is-open' : 'main-nav'}
+        >
+          {t.nav.map((label, i) => (
+            <a key={label} href={`#${anchors[i]}`} onClick={() => setMenu(false)}>
+              {label}
             </a>
           ))}
         </nav>
@@ -115,12 +139,12 @@ export default function App() {
             ))}
           </div>
           <button
-            className="menu-button"
-            aria-controls="main-navigation"
+            className="menu-toggle"
             aria-expanded={menu}
+            aria-controls="main-navigation"
             onClick={() => setMenu(!menu)}
+            aria-label={menu ? t.close : t.menu}
           >
-            {menu ? t.close : t.menu}
             <span aria-hidden="true">{menu ? '×' : '☰'}</span>
           </button>
         </div>
@@ -128,61 +152,51 @@ export default function App() {
       <main id="main">
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">{t.eyebrow}</p>
+            <p className="eyebrow">{t.heroLabel}</p>
             <h1>
               {t.hero[0]}
               <br />
               <span>{t.hero[1]}</span>
             </h1>
-            <p className="hero-intro">{t.intro}</p>
-            <div className="hero-links">
-              <a className="button dark" href="#collection">
-                {t.explore}
+            <p className="hero-intro">{t.heroIntro}</p>
+            <div className="button-row">
+              <a href="#collections" className="button button-dark">
+                {t.heroPrimary}
               </a>
-              <a className="text-link" href="#story">
-                {t.discover}
-              </a>
+              <button className="text-link" onClick={() => openBrief()}>
+                {t.heroSecondary}
+              </button>
             </div>
-            <div className="hero-signature">
+            <div className="hero-bottom">
+              <span>{t.masterSlogan}</span>
               <Symbol />
-              <span>
-                QUIET
-                <br />
-                CONSCIOUSNESS
-              </span>
             </div>
           </div>
-          <figure className="hero-image">
-            <img
-              src="/images/gaea-hero.png"
-              alt={
-                lang === 'vi'
-                  ? 'Concept túi GAEA xanh rừng, quai canvas trên bục bê tông trong ánh nắng'
-                  : lang === 'de'
-                    ? 'GAEA Taschenkonzept in Waldgrün mit Canvasgriffen im Sonnenlicht'
-                    : 'Forest green GAEA tote concept with canvas handles on a sunlit concrete plinth'
-              }
-              fetchPriority="high"
-              width="1536"
-              height="1024"
-            />
-            <figcaption>{t.heroCaption}</figcaption>
-            <span className="image-stamp" aria-hidden="true">
-              A NEW
-              <br />
-              PERSPECTIVE.
-            </span>
-          </figure>
+          <div className="hero-visual">
+            <Photo item={media.tote} alt={t.heroCaption} eager />
+            <div className="hero-note">
+              <span className="eyebrow">
+                FROM VIETNAM,
+                <br />
+                WITH POSSIBILITY.
+              </span>
+              <Symbol />
+            </div>
+            <div className="hero-line-label">
+              <span>GAEA EVERYDAY</span>
+              <span>{t.heroCaption}</span>
+            </div>
+          </div>
         </section>
-        <div className="belief-rail">
-          {t.rail.map((x, i) => (
+        <div className="purpose-strip">
+          {t.belief.map((x) => (
             <span key={x}>
-              {i === 1 ? <Symbol /> : <span className="rail-line" />}
+              <span className="stitch" aria-hidden="true" />
               {x}
             </span>
           ))}
         </div>
-        <section id="collection" className="section collection">
+        <section id="collections" className="section collections">
           <div className="section-heading">
             <div>
               <p className="eyebrow">{t.collectionLabel}</p>
@@ -191,54 +205,104 @@ export default function App() {
             <p>{t.collectionIntro}</p>
           </div>
           <div className="collection-grid">
-            <figure className="product-image">
-              <img
-                src="/images/gaea-hero.png"
-                alt={t.heroCaption}
-                loading="lazy"
-                width="1536"
-                height="1024"
-              />
-              <span className="small-label">RE:FORM / 001</span>
-            </figure>
-            <div className="product-info">
-              <p className="eyebrow">{t.productSub}</p>
-              <h3>{t.product}</h3>
-              <div className="color-description">
-                <span className="color-dot" />
-                {t.color}
-              </div>
-              <p>{t.productText}</p>
-              <button className="text-link" onClick={openPassport}>
-                {t.details}
-                <span aria-hidden="true"> +</span>
+            {t.lines.map((item, i) => (
+              <article className={`collection-card collection-${i}`} key={lineNames[i]}>
+                <div className="collection-picture">
+                  {i < 2 ? (
+                    <Photo item={i === 0 ? media.tote : media.laptop} alt={item.description} />
+                  ) : (
+                    <div className="collective-art">
+                      <Symbol />
+                      <p>
+                        YOUR STORY.
+                        <br />
+                        OUR CRAFT.
+                        <br />
+                        <span>WHAT’S NEXT?</span>
+                      </p>
+                      <span className="mini-wordmark">GAEA COLLECTIVE</span>
+                    </div>
+                  )}
+                </div>
+                <div className="collection-details">
+                  <p className="eyebrow">{lineNames[i]}</p>
+                  <h3>{item.purpose}</h3>
+                  <p>{item.description}</p>
+                  <span className="collection-items">{item.items}</span>
+                  <button className="text-link" onClick={() => exploreLine(i)}>
+                    {t.lineCta}
+                    <span aria-hidden="true"> +</span>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="fine-print collection-note">{t.lineNote}</p>
+        </section>
+        <MaterialStudio t={t} line={line} onLineChange={setLine} />
+        <section id="collective" className="section corporate">
+          <div className="corporate-intro">
+            <p className="eyebrow">{t.corporateLabel}</p>
+            <h2>{t.corporateTitle}</h2>
+            <p>{t.corporateIntro}</p>
+            <div className="button-row">
+              <button className="button button-turquoise" onClick={() => openBrief()}>
+                {t.corporateCta}
               </button>
-              <p className="fine-print">{t.conceptNote}</p>
+              <a className="text-link" href={fanpage} target="_blank" rel="noreferrer">
+                {t.corporateSecondary}
+              </a>
+            </div>
+            <p className="fine-print">{t.corporateNote}</p>
+          </div>
+          <div className="corporate-process">
+            {t.corporateSteps.map(([title, description]) => (
+              <div key={title}>
+                <span className="process-knot" aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
+            <div className="process-signature">
+              <Wordmark />
+              <span>COLLECTIVE</span>
             </div>
           </div>
         </section>
-        <section id="story" className="story section">
-          <div className="story-intro">
+        <section id="workshops" className="workshops">
+          <Photo item={media.workshop} alt={t.workshopText} />
+          <div className="workshop-copy">
+            <p className="eyebrow">{t.workshopLabel}</p>
+            <h2>{t.workshopTitle}</h2>
+            <p>{t.workshopText}</p>
+            <ul className="workshop-tags">
+              {t.workshopTags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+            <button className="button button-dark" onClick={() => openBrief(2)}>
+              {t.workshopCta}
+            </button>
+            <p className="fine-print">{t.workshopNote}</p>
+          </div>
+        </section>
+        <section id="story" className="section story">
+          <div>
             <p className="eyebrow">{t.storyLabel}</p>
-            <h2>
-              {t.storyTitle[0]}
-              <br />
-              <span>{t.storyTitle[1]}</span>
-            </h2>
+            <h2>{t.storyTitle}</h2>
             <Symbol className="story-symbol" />
           </div>
-          <div className="story-content">
-            <p className="large-copy">{t.storyText}</p>
+          <div className="story-copy">
+            <p className="lead">{t.storyText}</p>
             <p>{t.storyText2}</p>
-            <div className="pillars">
-              {t.pillars.map(([a, b]) => (
-                <div key={a}>
-                  <h3>{a}</h3>
-                  <p>{b}</p>
+            <div className="story-values">
+              {t.storyValues.map(([title, description]) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
                 </div>
               ))}
             </div>
-            <blockquote>{t.storyQuote}</blockquote>
             <p className="fine-print">{t.storySource}</p>
           </div>
         </section>
@@ -246,162 +310,131 @@ export default function App() {
           <div>
             <p className="eyebrow">{t.passportLabel}</p>
             <h2>{t.passportTitle}</h2>
-            <p className="section-description">{t.passportText}</p>
-            <button className="button dark" onClick={openPassport}>
+            <p>{t.passportText}</p>
+            <button className="text-link" onClick={() => setPassportOpen(true)}>
               {t.passportCta}
+              <span aria-hidden="true"> +</span>
             </button>
-            <p className="fine-print">{t.passportDisclaimer}</p>
           </div>
-          <button className="passport-card" onClick={openPassport} aria-label={t.passportCta}>
-            <div className="passport-card-head">
+          <button
+            className="story-card"
+            onClick={() => setPassportOpen(true)}
+            aria-label={t.passportCta}
+          >
+            <div className="story-card-header">
               <Wordmark />
               <Symbol />
             </div>
-            <p className="eyebrow">MATERIAL PASSPORT</p>
+            <p className="eyebrow">MATERIAL STORY CARD</p>
             <h3>
-              RE:FORM
+              GAEA
               <br />
-              Tote / 001
+              Everyday
             </h3>
-            <div className="passport-card-line">
-              <span>{t.fields[1]}</span>
+            <span className="story-card-seam" />
+            <div className="story-card-fields">
+              <span>{t.passportFields[1]}</span>
               <span>{t.pending}</span>
             </div>
-            <div className="passport-card-line">
-              <span>{t.fields[3]}</span>
-              <span>{t.proposed}</span>
+            <div className="story-card-fields">
+              <span>{t.passportFields[3]}</span>
+              <span>{t.pending}</span>
             </div>
-            <div className="passport-card-bottom">
+            <div className="story-card-bottom">
               <span>
                 Every piece
                 <br />
-                has a past.
+                has a before.
               </span>
-              <span className="passport-plus" aria-hidden="true">
-                +
-              </span>
+              <span aria-hidden="true">+</span>
             </div>
-            <span className="fine-print">{t.sample}</span>
+            <span className="fine-print">{t.passportSample}</span>
           </button>
         </section>
-        <section className="packaging">
-          <div className="package-stage">
-            <Tabs labels={t.packageTabs} value={pack} onChange={setPack} label={t.packagingLabel} />
-            <div className={`paper-sleeve ${pack === 1 ? 'back' : ''}`}>
-              <div className="sleeve-seam" />
-              {pack === 0 ? (
-                <>
-                  <Symbol />
-                  <Wordmark />
-                  <p>Life, Reimagined.</p>
-                  <span>MADE FOR THE NEXT CHAPTER.</span>
-                </>
-              ) : (
-                <>
-                  <Wordmark />
-                  <p className="package-message">{t.packageBack}</p>
-                  <div className="package-rule" />
-                  <p>RE:FORM TOTE / 001</p>
-                  <p>{t.sample}</p>
-                  <button className="qr-button" onClick={openPassport} aria-label={t.passportCta}>
-                    {qr && qr !== 'error' ? (
-                      <img src={qr} alt="QR" width="78" height="78" />
-                    ) : (
-                      <span>Material Passport +</span>
-                    )}
-                  </button>
-                  <p>GAEA MATERIAL PASSPORT</p>
-                </>
-              )}
-            </div>
-            <span className="package-caption">RAW CANVAS × EARTH FOREST</span>
-          </div>
-          <div className="package-copy">
-            <p className="eyebrow">{t.packagingLabel}</p>
-            <h2>{t.packagingTitle}</h2>
-            <p>{t.packagingText}</p>
-            <p className="fine-print">{t.packageNote}</p>
-          </div>
-        </section>
-        <section id="brand" className="section brand-section">
+        <section id="brand" className="section brand-world">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">{t.identityLabel}</p>
-              <h2>{t.identityTitle}</h2>
+              <p className="eyebrow">{t.brandLabel}</p>
+              <h2>{t.brandTitle}</h2>
             </div>
-            <p>{t.identityIntro}</p>
+            <p>{t.brandText}</p>
           </div>
-          <Tabs
-            labels={t.identityTabs}
-            value={identity}
-            onChange={setIdentity}
-            label={t.identityLabel}
-          />
-          <div className="identity-panel">
-            {identity === 0 ? (
-              <div className="signature-panel">
-                <div className="signature-display">
-                  <Wordmark symbol />
-                  <p>Life, Reimagined.</p>
-                </div>
-                <div>
-                  <p>{t.logoMeaning}</p>
-                  <a className="text-link" href="/brand/gaea-logo.svg" download>
-                    {t.downloadLogo} <span aria-hidden="true">↓</span>
-                  </a>
+          <Tabs labels={t.brandTabs} value={brandTab} onChange={setBrandTab} label={t.brandLabel} />
+          {brandTab === 0 ? (
+            <div className="signature-panel">
+              <div className="signature-art">
+                <Wordmark symbol />
+                <p>{t.masterSlogan}</p>
+                <div className="brand-family">
+                  {lineNames.map((name) => (
+                    <span key={name}>{name}</span>
+                  ))}
                 </div>
               </div>
-            ) : identity === 1 ? (
-              <div className="swatches">
-                {palette.map((c) => (
-                  <button
-                    key={c.hex}
-                    className="swatch"
-                    style={{
-                      '--swatch': c.hex,
-                      color: ['#29483E', '#292B29'].includes(c.hex) ? '#EDE9DF' : '#292B29',
-                    }}
-                    onClick={() => copyHex(c.hex)}
-                    aria-label={`${t.copyColor} ${c.name} ${c.hex}`}
-                  >
-                    <span>{c.role[li]}</span>
-                    <div>
-                      <strong>{c.name}</strong>
-                      <span>
-                        {c.hex} <span aria-hidden="true">⧉</span>
-                      </span>
-                    </div>
-                  </button>
-                ))}
+              <div>
+                <p>{t.brandLogoText}</p>
+                <a className="text-link" href="/brand/gaea-logo.svg" download>
+                  {t.brandLogoCta}
+                </a>
               </div>
-            ) : (
-              <div className="type-panel">
-                <div>
-                  <p className="eyebrow">MANROPE / DISPLAY</p>
-                  <h3>{t.typeTitle}</h3>
-                  <p className="type-alphabet">Aa Bb Cc Đđ Ää Öö Üü ß</p>
-                </div>
-                <div>
-                  <p className="eyebrow">INTER / TEXT & INTERFACE</p>
-                  <p>{t.typeBody}</p>
-                  <p>Việt Nam. Für morgen. Reimagined.</p>
-                </div>
-              </div>
-            )}
-          </div>
-          <div className="brand-bottom">
-            <div>
-              <h3>{t.principlesTitle}</h3>
-              <ul>
-                {t.principles.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
             </div>
-            <a className="button outline" href="/brand-book.html" target="_blank" rel="noreferrer">
-              {t.downloadBook}
-            </a>
-          </div>
+          ) : brandTab === 1 ? (
+            <div className="palette">
+              {palette.map((color) => (
+                <button
+                  key={color.hex}
+                  style={{
+                    background: color.hex,
+                    color: color.hex === '#123234' ? '#F7F6F2' : '#123234',
+                  }}
+                  onClick={() => copyHex(color.hex)}
+                  aria-label={`${t.colorLabel} ${color.name} ${color.hex}`}
+                >
+                  <span>{color.name}</span>
+                  <strong>{color.hex}</strong>
+                  <span className="copy-mark" aria-hidden="true">
+                    ⧉
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="packaging-panel">
+              <div className="packaging-mockup">
+                <div className="sleeve">
+                  <Symbol />
+                  <Wordmark />
+                  <p>{t.masterSlogan}</p>
+                  <span>EVERYDAY</span>
+                </div>
+                <div className="hangtag">
+                  <Symbol />
+                  <span>
+                    EVERY PIECE
+                    <br />
+                    HAS A BEFORE.
+                  </span>
+                  {qr && qr !== 'error' && (
+                    <button onClick={() => setPassportOpen(true)} aria-label={t.passportCta}>
+                      <img src={qr} alt={t.qr} width="80" height="80" />
+                    </button>
+                  )}
+                </div>
+              </div>
+              <div>
+                <p>{t.packagingText}</p>
+                <p className="fine-print">{t.packagingNote}</p>
+              </div>
+            </div>
+          )}
+          <a
+            className="brand-book-link text-link"
+            href="/brand-book.html"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t.brandBookCta}
+          </a>
         </section>
         <section className="section research">
           <div>
@@ -412,23 +445,25 @@ export default function App() {
             <p>{t.researchText}</p>
             <details>
               <summary>
-                {t.researchMore}
+                {t.researchCta}
                 <span aria-hidden="true">+</span>
               </summary>
-              <div className="sources">
-                {sources.map((s) => (
-                  <a href={s.url} key={s.url} target="_blank" rel="noreferrer">
-                    <span>{s.name}</span>
-                    <strong>{s.title}</strong>
-                    <small>{s.note[li]}</small>
-                  </a>
-                ))}
-                <a href="/research.html" target="_blank" rel="noreferrer">
-                  <span>GAEA / RESEARCH</span>
-                  <strong>{t.researchMore}</strong>
-                  <small>PDF · Strategy · International references</small>
+              {sources.map((source) => (
+                <a
+                  className="source-link"
+                  key={source.url}
+                  href={source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>{source.name}</span>
+                  <strong>{source.title}</strong>
                 </a>
-              </div>
+              ))}
+              <a className="source-link" href="/research.html" target="_blank" rel="noreferrer">
+                <span>GAEA / REBRAND RESEARCH</span>
+                <strong>{t.researchCta}</strong>
+              </a>
             </details>
             <p className="fine-print">{t.researchNote}</p>
           </div>
@@ -436,17 +471,24 @@ export default function App() {
       </main>
       <footer>
         <div className="footer-top">
-          <h2>{t.footerTitle}</h2>
-          <a href="/brand-book.html" className="button light" target="_blank" rel="noreferrer">
-            {t.download}
+          <div>
+            <p className="eyebrow">CARRY THE STORY FORWARD.</p>
+            <h2>{t.contactTitle}</h2>
+            <p>{t.contactText}</p>
+          </div>
+          <a className="button button-dark" href={fanpage} target="_blank" rel="noreferrer">
+            {t.contactCta}
           </a>
         </div>
-        <div className="footer-brand">
+        <div className="footer-signature">
           <Wordmark />
           <Symbol />
         </div>
         <div className="footer-bottom">
           <p>{t.footerNote}</p>
+          <a href="/research.html" target="_blank" rel="noreferrer">
+            {t.researchCta}
+          </a>
           <a href="#">{t.backTop}</a>
           <span>© GAEA CONCEPT 2026</span>
         </div>
@@ -454,54 +496,49 @@ export default function App() {
       <div className="toast" role="status" aria-live="polite">
         {notice}
       </div>
+      <BriefDialog
+        open={briefOpen}
+        onClose={() => setBriefOpen(false)}
+        t={t}
+        initialProject={briefProject}
+        notify={notify}
+      />
       <dialog
         ref={dialog}
         className="passport-dialog"
         aria-labelledby="passport-title"
         onClose={() => {
-          opener.current?.focus();
+          if (!dialog.current?.open) setPassportOpen(false);
         }}
         onClick={(e) => {
-          if (e.target === dialog.current) closePassport();
+          if (e.target === e.currentTarget) setPassportOpen(false);
         }}
       >
         <div className="dialog-inner">
           <div className="dialog-header">
             <Wordmark />
-            <button autoFocus className="close-button" onClick={closePassport} aria-label={t.close}>
+            <button
+              autoFocus
+              className="close-button"
+              aria-label={t.close}
+              onClick={() => setPassportOpen(false)}
+            >
               ×
             </button>
           </div>
-          <p className="eyebrow">{t.passportSample}</p>
-          <h2 id="passport-title">RE:FORM Tote / 001</h2>
-          <p className="sample-badge">{t.sample}</p>
-          <Tabs
-            labels={t.passportTabs}
-            value={passportTab}
-            onChange={setPassportTab}
-            label={t.passportSample}
-          />
-          {passportTab === 0 ? (
-            <>
-              <dl className="passport-fields">
-                {t.fields.map((f, i) => (
-                  <div key={f}>
-                    <dt>{f}</dt>
-                    <dd>{i === 0 ? 'RE:FORM Tote / 001' : i === 3 ? t.proposed : t.pending}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p>{t.materialNote}</p>
-            </>
-          ) : (
-            <p className="passport-tab-text">{passportTab === 1 ? t.makingNote : t.careNote}</p>
-          )}
+          <p className="eyebrow">{t.passportTitleShort}</p>
+          <h2 id="passport-title">{lineNames[line]}</h2>
+          <p className="fine-print">{t.passportSample}</p>
+          <dl className="passport-fields">
+            {t.passportFields.map((label, i) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{i === 0 ? lineNames[line] : t.pending}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="qr-area">
-            {qr && qr !== 'error' ? (
-              <img src={qr} alt={t.qr} width="110" height="110" />
-            ) : (
-              <p>{qr === 'error' ? t.qrError : '…'}</p>
-            )}
+            {qr && qr !== 'error' && <img src={qr} alt={t.qr} width="105" height="105" />}
             <div>
               <strong>{t.qr}</strong>
               {['localhost', '127.0.0.1'].includes(location.hostname) && (
@@ -509,7 +546,7 @@ export default function App() {
               )}
             </div>
           </div>
-          <p className="fine-print disclaimer">{t.passportDisclaimer}</p>
+          <p className="fine-print passport-note">{t.passportNote}</p>
         </div>
       </dialog>
     </>

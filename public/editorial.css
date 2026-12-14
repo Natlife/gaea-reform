@@ -33,13 +33,13 @@
 }
 body {
   margin: 0;
-  background: #f6f4ee;
-  color: #292b29;
+  background: #f7f6f2;
+  color: #173b3d;
   font-family: Inter, Arial, sans-serif;
   line-height: 1.8;
 }
 a {
-  color: #29483e;
+  color: #173b3d;
   text-underline-offset: 4px;
 }
 header,
@@ -51,7 +51,7 @@ footer {
 }
 header {
   padding-top: 80px;
-  border-bottom: 1px solid #c1cbb9;
+  border-bottom: 1px solid #cfe5d9;
 }
 header > img {
   width: 280px;
@@ -88,11 +88,11 @@ small,
 }
 .label {
   text-transform: uppercase;
-  color: #29483e;
+  color: #173b3d;
 }
 section {
   padding: 45px 0;
-  border-bottom: 1px solid #c1cbb9;
+  border-bottom: 1px solid #cfe5d9;
 }
 section:last-child {
   border: 0;
@@ -111,8 +111,8 @@ section:last-child {
 .actions button {
   font: inherit;
   font-size: 0.85rem;
-  background: #29483e;
-  color: #ede9df;
+  background: #173b3d;
+  color: #f7f6f2;
   border: 0;
   padding: 12px 20px;
   text-decoration: none;
@@ -128,10 +128,10 @@ td {
   text-align: left;
   padding: 15px 12px;
   vertical-align: top;
-  border-bottom: 1px solid #c1cbb9;
+  border-bottom: 1px solid #cfe5d9;
 }
 th {
-  background: #ede9df;
+  background: #f7f6f2;
   font-weight: 600;
 }
 .table-wrap {
@@ -140,8 +140,8 @@ th {
 blockquote {
   margin: 25px 0;
   padding: 25px 30px;
-  background: #29483e;
-  color: #ede9df;
+  background: #173b3d;
+  color: #f7f6f2;
   font-family: Manrope;
   font-size: 1.35rem;
 }
@@ -151,7 +151,7 @@ blockquote {
   gap: 35px;
 }
 .brand-logo {
-  background: #ede9df;
+  background: #f7f6f2;
   padding: 50px 30px;
   display: flex;
   justify-content: center;
@@ -183,12 +183,12 @@ blockquote {
 .note {
   font-size: 0.85rem;
   color: #5a5d55;
-  border-left: 3px solid #b77b60;
+  border-left: 3px solid #2cacbf;
   padding-left: 18px;
 }
 .copy {
   padding: 28px;
-  background: #ede9df;
+  background: #f7f6f2;
 }
 .copy p {
   margin: 0 0 16px;
@@ -199,7 +199,7 @@ blockquote {
 .pill {
   display: inline-block;
   font-size: 0.7rem;
-  background: #c1cbb9;
+  background: #cfe5d9;
   padding: 4px 10px;
 }
 li {
@@ -224,8 +224,8 @@ code {
 }
 .pattern {
   margin: 20px 0;
-  background: #29483e;
-  color: #ede9df;
+  background: #173b3d;
+  color: #f7f6f2;
   padding: 35px;
   display: flex;
   gap: 25px;

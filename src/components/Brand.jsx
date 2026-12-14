@@ -1,12 +1,24 @@
 export function Symbol({ className = '' }) {
   return (
-    <svg className={className} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <svg
+      className={`brand-symbol ${className}`}
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
-        d="M69 16C39-1 8 24 18 53c8 23 34 24 48 8 11-13 4-33-12-34M31 84c30 17 61-8 51-37-8-23-34-24-48-8-11 13-4 33 12 34"
+        d="M79 27A35 35 0 1 0 81 69V51H53"
         stroke="currentColor"
-        strokeWidth="3.5"
-        strokeLinecap="round"
+        strokeWidth="7"
+        strokeLinecap="square"
       />
+      <path
+        d="M69 35a23 23 0 1 0 0 34"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeDasharray="3 4"
+      />
+      <path d="m77 11 12 12M82 6l12 12" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }

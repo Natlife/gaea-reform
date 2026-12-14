@@ -1,12 +1,12 @@
 # GAEA — Life, Reimagined.
 
-Concept tái định vị GAEA ra quốc tế bằng React + Vite, có nội dung EN/VI/DE, logo SVG, mockup, Brand Story, Material Passport mẫu và cẩm nang thương hiệu. Đây là proposal độc lập, chưa phải website chính thức của GAEA.
+Concept tái định vị GAEA ra quốc tế bằng React + Vite theo hướng **Carry the story forward**. Bản cập nhật dùng xanh ngọc, kiến trúc **GAEA Everyday / GAEA Work / GAEA Collective**, ảnh hoạt động thật có nguồn, The Story Cut tương tác, brief B2B và lối đi workshop. Đây là proposal độc lập, chưa phải website chính thức của GAEA.
 
 Repository: [Natlife/gaea-reform](https://github.com/Natlife/gaea-reform).
 
 ## Bắt đầu
 
-Yêu cầu Node.js 22.12+; `.nvmrc` dùng Node 22. Nếu dùng nvm, chạy `nvm use` trước khi cài.
+Yêu cầu Node.js 22.12+; `.nvmrc` dùng Node 22. Nếu dùng nvm trên macOS/Linux, chạy `nvm use`; với nvm-windows, chọn bản Node 22 đã cài bằng `nvm use <version>`.
 
 ```bash
 npm ci
@@ -40,17 +40,21 @@ src/
   components/
     Brand.jsx              Symbol và wordmark SVG dùng chung
     Tabs.jsx               Nhóm nút chuyển nội dung
+    MaterialStudio.jsx     The Story Cut, khung cắt và hình dáng minh họa
+    BriefDialog.jsx        Chuẩn bị, copy và tải brief để liên hệ GAEA
   lib/locale.js            Xử lý ngôn ngữ URL và liên kết passport
+  lib/projectBrief.js      Kiểm tra đầu vào và tạo nội dung brief
+  lib/useDialog.js         Native dialog, khóa cuộn và trả focus
   content.js               Nội dung EN/VI/DE, màu sắc và nguồn
   styles.css               Nhận diện và responsive
 public/
   brand/                   Logo, font tài liệu và license OFL
-  images/gaea-hero.png      Hình concept tạo bằng AI
+  images/gaea/             Ảnh GAEA từ các nguồn xuất bản có credit
+  media-credits.json       File, URL gốc, credit và giới hạn quyền ảnh
   brand-book.html          Cẩm nang biểu đạt, có thể đọc/in/lưu PDF
   research.html            Đánh giá PDF và nghiên cứu có nguồn
   editorial.css            Giao diện hai tài liệu
-tests/                     Test dữ liệu, URL và HTTP production
-docs/image-prompt.txt      Prompt và thông tin hình concept
+tests/                     Test dữ liệu, URL, brief, React render và HTTP
 vite.config.js             React plugin cho Vite
 vercel.json                Cấu hình install/build/output và HTTP headers
 ```
@@ -65,7 +69,7 @@ Sửa nội dung trong `src/content.js`; sửa giao diện trong `src/App.jsx` v
 4. Không cần biến môi trường; deploy với cấu hình đã có trong `vercel.json`.
 5. Kiểm tra `/`, `/brand-book.html`, `/research.html`, `/?lang=de` và `/?passport=sample`.
 
-QR tự dùng tên miền đang mở. Trên localhost, mã chỉ phù hợp mở lại trên cùng thiết bị. Deploy trước khi chia sẻ QR với thiết bị khác.
+QR tự dùng tên miền đang mở, giữ ngôn ngữ và dòng đang chọn qua `?passport=sample&lang=vi&line=work`. Trên localhost, mã chỉ phù hợp mở lại trên cùng thiết bị. Deploy trước khi chia sẻ QR với thiết bị khác.
 
 Vercel Hobby dành cho cá nhân/phi thương mại; xem [điều kiện gói](https://vercel.com/pricing) trước khi dùng cho hoạt động kinh doanh. Hướng dẫn framework: [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite). Push GitHub không đồng nghĩa đã deploy Vercel; project này chưa có URL production được xác minh.
 
@@ -73,12 +77,14 @@ Vercel Hobby dành cho cá nhân/phi thương mại; xem [điều kiện gói](h
 
 Logo chính có phần chữ GAEA bằng vector; slogan trong bản SVG tải về dùng Arial/sans-serif, có thể outline trước khi in. Manrope và Inter được tự lưu trữ; license SIL OFL trong `public/brand/licenses/`.
 
-Hình sản phẩm tạo bằng ImageGen tích hợp, không phải ảnh sản phẩm thật. Passport ghi rõ các trường đang chờ xác minh; không phải chứng nhận môi trường hoặc DPP được EU công nhận. Tên mẫu, thông số, xuất xứ, tác động xã hội, care và dịch vụ sửa chữa cần được thương hiệu xác nhận. Bản Đức cần người bản ngữ duyệt trước phát hành thương mại.
+Ảnh thật được tải từ GreenHub và Ngôi Sao Doanh Nhân, không phải tải trực tiếp từ fanpage. Credit đi cùng ảnh và có manifest trong `public/media-credits.json`. Nguồn công khai không tự xác lập quyền tái sử dụng thương mại; cần chủ ảnh/doanh nghiệp xác nhận trước phát hành kinh doanh. Ảnh được dùng làm tham chiếu hoạt động hiện có, không xác nhận danh mục mới hoặc tồn kho. Bản AI cũ đã được gỡ khỏi bản hiện tại.
 
-Nghiên cứu dựa trên PDF 9 trang và nguồn công khai. Có nguồn Notre Dame đề cập hỗ trợ GAEA xây dựng website; chưa xác minh được URL chính thức đang hoạt động. Chi tiết và nguồn nằm trong `/research.html`.
+The Story Cut là minh họa SVG về nguyên lý góc cắt, không phải tồn kho hoặc công cụ báo giá. Material Story Card ghi rõ các trường chờ xác minh; không phải chứng nhận môi trường hoặc DPP được EU công nhận. Kiến trúc ba dòng, logo mới và bao bì là đề xuất. Bản Đức cần người bản ngữ duyệt trước phát hành thương mại.
 
-Không có chức năng bán hàng, thu thập thông tin khách hàng, CMS hoặc backend. Chưa thực hiện clearance nhãn hiệu EU hay kiểm nghiệm mẫu vật liệu.
+Nghiên cứu dựa trên brief khách hàng cập nhật, PDF 9 trang và nguồn công khai. Năm thành lập 2023, B2B và workshop được đối chiếu kỷ yếu Techfest 2024 cùng GI Accelerator 2025. “No Direct Foreign Marketing” được giữ đúng vai trò giả định nghiên cứu, không khẳng định tình trạng thực tế. Fanpage bị chặn qua công cụ, chưa đọc được toàn bộ nội dung. Chi tiết và nguồn trong `/research.html`.
+
+Form brief chỉ tạo file/copy trên trình duyệt, không gửi hoặc lưu dữ liệu. Khách chủ động mở fanpage để trao đổi; không có giá, MOQ, lịch workshop hoặc xác nhận đơn tự động. Không có CMS/backend. Chưa thực hiện clearance nhãn hiệu EU hoặc kiểm nghiệm vật liệu.
 
 ## Giới hạn xác minh
 
-Đã kiểm tra dữ liệu, production build và HTTP delivery. Đã render và xem đủ 9 trang PDF, xem hình concept. Chưa có QA trực quan/tương tác desktop/mobile do công cụ trình duyệt không khả dụng ở lần kiểm tra; chưa kiểm tra thiết bị thật hoặc URL Vercel.
+Kiểm tra gồm: định dạng, đồng nhất ba ngôn ngữ, màu/tài sản, URL ngôn ngữ/dòng, xuất brief và React server render các luồng EN/VI/DE, production build và HTTP delivery. SSR không thay thế kiểm tra thao tác trên trình duyệt. Đã xem ảnh nguồn trước khi dùng; chưa có QA trực quan/tương tác desktop/mobile do browser host không khả dụng, chưa kiểm tra thiết bị thật hoặc URL Vercel.

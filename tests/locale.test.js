@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getInitialLanguage, buildPassportUrl } from '../src/lib/locale.js';
+import { getInitialLanguage, getInitialProductLine, buildPassportUrl } from '../src/lib/locale.js';
 
 test('Only supported language codes are accepted from URL parameters', () => {
   for (const language of ['en', 'vi', 'de']) {
@@ -16,6 +16,20 @@ test('Only supported language codes are accepted from URL parameters', () => {
   ]) {
     assert.equal(getInitialLanguage(search), 'en', search);
   }
+});
+
+test('Story-card links preserve the selected product line and reject unknown identifiers', () => {
+  assert.equal(getInitialProductLine('?line=work'), 1);
+  assert.equal(getInitialProductLine('?line=collective'), 2);
+  assert.equal(getInitialProductLine('?line=constructor'), 0);
+  const url = new URL(buildPassportUrl('https://example.com/?line=everyday#studio', 'vi', 'work'));
+  assert.equal(url.searchParams.get('line'), 'work');
+  assert.equal(url.searchParams.get('lang'), 'vi');
+  assert.equal(url.hash, '');
+  assert.equal(
+    new URL(buildPassportUrl('https://example.com/', 'en', 'fake')).searchParams.get('line'),
+    'everyday',
+  );
 });
 
 test('Passport links retain the deployment path and query while removing section anchors', () => {
