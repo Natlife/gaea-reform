@@ -75,7 +75,9 @@ Vercel Hobby dành cho cá nhân/phi thương mại; xem [điều kiện gói](h
 
 ## Tài sản và phạm vi nội dung
 
-Logo chính có phần chữ GAEA bằng vector; slogan trong bản SVG tải về dùng Arial/sans-serif, có thể outline trước khi in. Manrope và Inter được tự lưu trữ; license SIL OFL trong `public/brand/licenses/`.
+Logo dùng lại hình máy khâu và địa cầu, dựng lại thành SVG từ hình tham chiếu đã đối chiếu; chưa phải file logo gốc lấy từ fanpage. Biểu tượng riêng ở `public/brand/gaea-machine.svg`, lockup ở `public/brand/gaea-logo.svg`. Phần chữ GAEA bằng vector; slogan dùng Arial/sans-serif, có thể outline trước khi in. Manrope và Inter được tự lưu trữ; license SIL OFL trong `public/brand/licenses/`.
+
+Ảnh fanpage: phần này đang chờ ảnh gốc hoặc nguồn Facebook có thể truy cập để thay thế. Không coi ảnh từ các bài viết bên ngoài là ảnh đã được xác minh thuộc fanpage. Lần cập nhật máy khâu không thay ảnh hiện tại bằng một nguồn khác chưa xác minh.
 
 Ảnh thật được tải từ GreenHub và Ngôi Sao Doanh Nhân, không phải tải trực tiếp từ fanpage. Credit đi cùng ảnh và có manifest trong `public/media-credits.json`. Nguồn công khai không tự xác lập quyền tái sử dụng thương mại; cần chủ ảnh/doanh nghiệp xác nhận trước phát hành kinh doanh. Ảnh được dùng làm tham chiếu hoạt động hiện có, không xác nhận danh mục mới hoặc tồn kho. Bản AI cũ đã được gỡ khỏi bản hiện tại.
 

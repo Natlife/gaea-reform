@@ -1,16 +1,16 @@
 :root {
   font-family: 'Inter Variable', Inter, sans-serif;
-  color: #173b3d;
+  color: #123234;
   background: #f7f6f2;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --turquoise: #2cacbf;
   --paper: #f7f6f2;
-  --ink: #173b3d;
+  --ink: #123234;
   --sage: #cfe5d9;
   --apricot: #eea477;
-  --line: #173b3d30;
+  --line: #12323430;
 }
 * {
   box-sizing: border-box;
@@ -213,6 +213,16 @@ svg {
   width: 37px;
   height: 37px;
 }
+.brand-symbol {
+  color: var(--turquoise);
+}
+.hero-note > .brand-symbol,
+.collective-art > .brand-symbol,
+.signature-art .brand-symbol,
+.hangtag > .brand-symbol,
+.footer-signature > .brand-symbol {
+  color: var(--ink);
+}
 .main-nav {
   display: flex;
   gap: 27px;
@@ -351,13 +361,13 @@ svg {
   flex-direction: column;
   justify-content: space-between;
   transform: rotate(5deg);
-  box-shadow: 6px 9px 0 #173b3d33;
+  box-shadow: 6px 9px 0 #12323433;
 }
 .hero-note:before {
   content: '';
   position: absolute;
   inset: 9px;
-  border: 1px dashed #173b3d66;
+  border: 1px dashed #12323466;
   pointer-events: none;
 }
 .hero-note > svg {
@@ -711,7 +721,7 @@ svg {
   padding: 20px 0 0;
   margin: 0 0 30px;
   list-style: none;
-  border-top: 1px solid #173b3d50;
+  border-top: 1px solid #12323450;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 20px;
@@ -790,7 +800,7 @@ svg {
   text-align: left;
   max-width: 400px;
   width: 100%;
-  border: 1px solid #173b3d4d;
+  border: 1px solid #1232344d;
   box-shadow: 10px 12px 0 #2cacbf33;
   transform: rotate(3deg);
   transition: transform 0.3s;
@@ -820,7 +830,7 @@ svg {
 }
 .story-card-seam {
   display: block;
-  border-top: 1px dashed #173b3d66;
+  border-top: 1px dashed #12323466;
   margin-bottom: 10px;
 }
 .story-card-fields {
@@ -886,7 +896,7 @@ svg {
   justify-content: space-between;
   gap: 25px;
   width: 100%;
-  border-top: 1px solid #173b3d70;
+  border-top: 1px solid #12323470;
   padding-top: 18px;
   font-size: 0.65rem;
 }
@@ -954,14 +964,14 @@ svg {
   justify-content: center;
   flex-direction: column;
   transform: rotate(-7deg);
-  box-shadow: 12px 20px 25px #173b3d20;
+  box-shadow: 12px 20px 25px #12323420;
   position: relative;
 }
 .sleeve:before {
   content: '';
   position: absolute;
   inset: 9px;
-  border: 1px dashed #173b3d66;
+  border: 1px dashed #12323466;
 }
 .sleeve > .brand-symbol {
   width: 55px;
@@ -992,7 +1002,7 @@ svg {
   align-items: center;
   gap: 15px;
   transform: rotate(9deg);
-  box-shadow: 4px 5px 10px #173b3d22;
+  box-shadow: 4px 5px 10px #12323422;
 }
 .hangtag:before {
   content: '';
@@ -1116,7 +1126,7 @@ footer {
   justify-content: space-between;
   gap: 25px;
   padding-top: 22px;
-  border-top: 1px solid #173b3d66;
+  border-top: 1px solid #12323466;
   font-size: 0.75rem;
   flex-wrap: wrap;
 }
@@ -1159,7 +1169,7 @@ dialog {
   padding: 0;
 }
 dialog::backdrop {
-  background: #173b3dd9;
+  background: #123234d9;
   backdrop-filter: blur(4px);
 }
 .dialog-inner {
@@ -1204,7 +1214,7 @@ dialog::backdrop {
 .brief-dialog textarea {
   display: block;
   width: 100%;
-  border: 1px solid #173b3d66;
+  border: 1px solid #12323466;
   padding: 12px 14px;
   background: #ffffff80;
   margin-bottom: 20px;

@@ -5,20 +5,22 @@ export function Symbol({ className = '' }) {
       viewBox="0 0 100 100"
       fill="none"
       aria-hidden="true"
+      data-brand-symbol="sewing-machine"
     >
       <path
-        d="M79 27A35 35 0 1 0 81 69V51H53"
-        stroke="currentColor"
-        strokeWidth="7"
-        strokeLinecap="square"
+        d="M13 27H58V22H69V27H73C80 27 84 32 85 39L90 69C92 81 85 88 73 88H23C17 88 13 85 11 79L9 73H48C61 73 70 65 67 55C65 46 58 43 50 45C44 46 40 50 38 56H18C14 56 12 53 11 49L7 36C6 31 8 27 13 27ZM31 39a4 4 0 1 0-8 0a4 4 0 1 0 8 0Z"
+        fill="currentColor"
+        fillRule="evenodd"
       />
-      <path
-        d="M69 35a23 23 0 1 0 0 34"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeDasharray="3 4"
-      />
-      <path d="m77 11 12 12M82 6l12 12" stroke="currentColor" strokeWidth="2" />
+      <path d="M92 34h5v22h-5zM61 14h3v8h-3zM22 57h2v11h-2zM18 68h12v2H18z" fill="currentColor" />
+      <g className="machine-globe" stroke="currentColor" strokeWidth="1.4">
+        <circle cx="52" cy="59" r="10" />
+        <path
+          d="m45 52 5-2 4 3 4-1 3 5-4 2-2 5-3 3-2-4 1-4-5-2Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </g>
     </svg>
   );
 }

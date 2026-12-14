@@ -174,10 +174,10 @@ export const copy = {
     brandLabel: 'THE NEXT EXPRESSION OF GAEA',
     brandTitle: 'A brighter signature.\nA familiar purpose.',
     brandText:
-      'A stitch-inspired G. A confident wordmark. A turquoise thread connecting every part of GAEA.',
+      'The sewing machine and globe return. A confident wordmark and a turquoise thread connect every part of GAEA.',
     brandTabs: ['Signature', 'Colors', 'Packaging'],
     brandLogoText:
-      'An open G follows the gesture of a seam: separate material, brought into a new whole. One master logo across Everyday, Work and Collective.',
+      'The sewing machine and globe keep GAEA’s craft and material story visible. This redrawn symbol follows the supplied reference; one master logo connects Everyday, Work and Collective.',
     brandLogoCta: 'Download the logo',
     brandBookCta: 'Read the brand book',
     copied: 'Copied',
@@ -322,10 +322,11 @@ export const copy = {
     qrLocal: 'QR nội bộ: deploy website trước khi chia sẻ với thiết bị khác.',
     brandLabel: 'DIỆN MẠO TIẾP THEO CỦA GAEA',
     brandTitle: 'Dấu ấn tươi mới.\nMục đích thân quen.',
-    brandText: 'Chữ G gợi đường may. Wordmark tự tin. Sắc xanh ngọc nối liền mọi điểm chạm GAEA.',
+    brandText:
+      'Máy khâu và địa cầu trở lại. Wordmark tự tin. Sắc xanh ngọc nối liền mọi điểm chạm GAEA.',
     brandTabs: ['Dấu ấn', 'Màu sắc', 'Bao bì'],
     brandLogoText:
-      'Một chữ G mở đi theo chuyển động của đường may: các mảnh vật liệu được kết nối thành hình dáng mới. Một logo chủ đạo dùng chung cho Everyday, Work và Collective.',
+      'Máy khâu và địa cầu giữ câu chuyện tay nghề, vật liệu của GAEA trong dấu nhận diện. Biểu tượng được dựng lại theo hình tham chiếu; một logo chủ đạo dùng chung cho Everyday, Work và Collective.',
     brandLogoCta: 'Tải logo',
     brandBookCta: 'Đọc cẩm nang thương hiệu',
     copied: 'Đã sao chép',
@@ -477,10 +478,10 @@ export const copy = {
     brandLabel: 'DER NÄCHSTE AUSDRUCK VON GAEA',
     brandTitle: 'Ein frisches Zeichen.\nEin vertrauter Antrieb.',
     brandText:
-      'Ein von Nähten inspiriertes G. Eine klare Wortmarke. Ein türkisfarbener Faden verbindet alle Bereiche von GAEA.',
+      'Nähmaschine und Globus kehren zurück. Eine klare Wortmarke und ein türkisfarbener Faden verbinden alle Bereiche von GAEA.',
     brandTabs: ['Signatur', 'Farben', 'Verpackung'],
     brandLogoText:
-      'Ein offenes G folgt einer Naht: einzelne Materialien werden zu einer neuen Form verbunden. Ein gemeinsames Logo für Everyday, Work und Collective.',
+      'Nähmaschine und Globus machen GAEAs Handwerk und Materialgeschichte sichtbar. Das Symbol wurde nach der bereitgestellten Referenz neu gezeichnet; ein gemeinsames Logo verbindet Everyday, Work und Collective.',
     brandLogoCta: 'Logo herunterladen',
     brandBookCta: 'Markenhandbuch lesen',
     copied: 'Kopiert',

@@ -25,6 +25,7 @@ test('Brand colors follow the brief, references use HTTPS, and assets exist', ()
   for (const file of [
     'public/brand/gaea-logo.svg',
     'public/brand/gaea-symbol.svg',
+    'public/brand/gaea-machine.svg',
     'public/brand-book.html',
     'public/research.html',
     'public/media-credits.json',
@@ -46,6 +47,9 @@ test('Brand colors follow the brief, references use HTTPS, and assets exist', ()
 });
 
 test('Primary interface colors retain readable normal-text contrast', () => {
+  const css = readFileSync('src/styles.css', 'utf8');
+  const ink = css.match(/--ink:\s*(#[0-9a-f]{6})/i)?.[1];
+  assert.equal(ink?.toUpperCase(), palette.find((color) => color.name === 'Deep Teal').hex);
   const luminance = (hex) => {
     const rgb = hex
       .slice(1)
@@ -55,7 +59,7 @@ test('Primary interface colors retain readable normal-text contrast', () => {
     return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
   };
   for (const background of ['#2CACBF', '#F7F6F2', '#CFE5D9', '#EEA477']) {
-    const values = [luminance(background), luminance('#123234')].sort((a, b) => b - a);
+    const values = [luminance(background), luminance(ink)].sort((a, b) => b - a);
     assert.ok((values[0] + 0.05) / (values[1] + 0.05) >= 4.5, background);
   }
 });
