@@ -62,7 +62,7 @@ export default function BriefDialog({ open, onClose, t, initialProject, notify }
             ×
           </button>
         </div>
-        <p className="eyebrow">GAEA COLLECTIVE</p>
+        <p className="eyebrow">{project === 2 ? 'GAEA / WORKSHOPS' : 'GAEA COLLECTIVE'}</p>
         <h2 id="brief-title">{t.briefTitle}</h2>
         <p>{t.briefIntro}</p>
         <form onSubmit={submit}>
