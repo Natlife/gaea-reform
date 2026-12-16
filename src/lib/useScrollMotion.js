@@ -44,7 +44,7 @@ function enableMotion(root, view) {
       if (targets.has(target)) continue;
       targets.add(target);
       const order = [...target.parentElement.children].indexOf(target);
-      target.style.setProperty('--reveal-delay', `${Math.min(order, 4) * 70}ms`);
+      target.style.setProperty('--reveal-delay', `${Math.min(order, 4) * 110}ms`);
       target.classList.add('motion-reveal');
       if (target.getBoundingClientRect().bottom < 0) target.classList.add('is-revealed');
       else observer.observe(target);
@@ -67,7 +67,7 @@ function enableMotion(root, view) {
     const offsets = layers.map((layer) => {
       const rect = layer.getBoundingClientRect();
       return desktop && rect.bottom > 0 && rect.top < height
-        ? Math.max(-26, Math.min(26, (height / 2 - rect.top - rect.height / 2) * 0.07))
+        ? Math.max(-44, Math.min(44, (height / 2 - rect.top - rect.height / 2) * 0.12))
         : 0;
     });
     let closest = 0;

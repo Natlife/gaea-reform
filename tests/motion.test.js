@@ -124,7 +124,7 @@ test('Scroll effects reveal once, discover new tab content and share a single fr
     f.images.map((image) => image.inert),
     [true, false, true],
   );
-  assert.ok(Math.abs(parseFloat(f.layer.style.values.get('--parallax-y'))) <= 26);
+  assert.ok(Math.abs(parseFloat(f.layer.style.values.get('--parallax-y'))) <= 44);
   f.view.innerWidth = 500;
   scroll.callback();
   f.flush();

@@ -4,6 +4,8 @@ Concept tái định vị GAEA ra quốc tế bằng React + Vite theo hướng 
 
 Repository: [Natlife/gaea-reform](https://github.com/Natlife/gaea-reform).
 
+Website: [gaea-reform.vercel.app](https://gaea-reform.vercel.app/).
+
 Chuyển động gồm reveal/fade-up theo cuộn, stagger, mở ảnh bằng mask, tiêu đề và slogan theo dòng, parallax nhẹ ở hero/workshop, hover zoom ảnh sản phẩm và ba ảnh sticky theo tiến độ đọc câu chuyện trên desktop. Dùng CSS và API trình duyệt, không thêm thư viện animation. Tự tắt hiệu ứng theo `prefers-reduced-motion`; nội dung vẫn hiện khi không có hỗ trợ observer. Trên màn hình nhỏ, phần câu chuyện dùng bố cục tĩnh.
 
 ## Bắt đầu
@@ -73,7 +75,7 @@ Sửa nội dung trong `src/content.js`; sửa giao diện trong `src/App.jsx` v
 
 QR tự dùng tên miền đang mở, giữ ngôn ngữ và dòng đang chọn qua `?passport=sample&lang=vi&line=work`. Trên localhost, mã chỉ phù hợp mở lại trên cùng thiết bị. Deploy trước khi chia sẻ QR với thiết bị khác.
 
-Vercel Hobby dành cho cá nhân/phi thương mại; xem [điều kiện gói](https://vercel.com/pricing) trước khi dùng cho hoạt động kinh doanh. Hướng dẫn framework: [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite). Push GitHub không đồng nghĩa đã deploy Vercel; project này chưa có URL production được xác minh.
+Vercel Hobby dành cho cá nhân/phi thương mại; xem [điều kiện gói](https://vercel.com/pricing) trước khi dùng cho hoạt động kinh doanh. Hướng dẫn framework: [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite). Repo đã kết nối Vercel; kiểm tra trạng thái deployment và file đang phục vụ tại URL production sau mỗi lần push.
 
 ## Tài sản và phạm vi nội dung
 
@@ -87,4 +89,4 @@ Form brief chỉ tạo file/copy trên trình duyệt, không gửi hoặc lưu 
 
 ## Giới hạn xác minh
 
-Kiểm tra gồm: định dạng, đồng nhất ba ngôn ngữ, màu/tài sản, URL ngôn ngữ/dòng, xuất brief và React server render các luồng EN/VI/DE, production build và HTTP delivery. SSR không thay thế kiểm tra thao tác trên trình duyệt. Đã xem ảnh nguồn trước khi dùng; chưa có QA trực quan/tương tác desktop/mobile do browser host không khả dụng, chưa kiểm tra thiết bị thật hoặc URL Vercel.
+Kiểm tra gồm: định dạng, đồng nhất ba ngôn ngữ, màu/tài sản, URL ngôn ngữ/dòng, xuất brief, vòng đời animation, React server render các luồng EN/VI/DE, production build và HTTP delivery. Đã đối chiếu file JavaScript/CSS tại URL Vercel với bản build. SSR và HTTP không thay thế kiểm tra trực quan/tương tác desktop/mobile; browser host hiện không khả dụng.
