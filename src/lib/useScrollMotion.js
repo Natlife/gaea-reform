@@ -84,7 +84,8 @@ function enableMotion(root, view) {
     layers.forEach((layer, index) => {
       layer.style.setProperty('--parallax-y', `${offsets[index].toFixed(1)}px`);
     });
-    if (closest !== active) {
+    const nextImage = images[closest]?.querySelector('img');
+    if (closest !== active && nextImage?.complete && nextImage.naturalWidth > 0) {
       images.forEach((image, index) => {
         image.dataset.active = String(index === closest);
         image.inert = index !== closest;
@@ -97,12 +98,14 @@ function enableMotion(root, view) {
   };
   view.addEventListener('scroll', schedule, { passive: true });
   view.addEventListener('resize', schedule);
+  root.addEventListener('load', schedule, true);
   schedule();
   return () => {
     observer.disconnect();
     mutations.disconnect();
     view.removeEventListener('scroll', schedule);
     view.removeEventListener('resize', schedule);
+    root.removeEventListener('load', schedule, true);
     if (frame) view.cancelAnimationFrame(frame);
     root.classList.remove('motion-ready');
     for (const target of targets) {

@@ -8,6 +8,8 @@ Website: [gaea-reform.vercel.app](https://gaea-reform.vercel.app/).
 
 Chuyển động gồm reveal/fade-up theo cuộn, stagger, mở ảnh bằng mask, tiêu đề và slogan theo dòng, parallax nhẹ ở hero/workshop, hover zoom ảnh sản phẩm và ba ảnh sticky theo tiến độ đọc câu chuyện trên desktop. Dùng CSS và API trình duyệt, không thêm thư viện animation. Hiệu ứng chạy tự động theo yêu cầu sản phẩm. Các chặng câu chuyện theo chiều dài nội dung thực tế, khoảng cách đoạn 18 px và giữa các chặng 28 px. Nội dung vẫn hiện khi không có hỗ trợ observer. Trên màn hình nhỏ, phần câu chuyện dùng bố cục tĩnh.
 
+Ảnh và nội dung hiển thị mặc định khi chờ tín hiệu cuộn. Mask chỉ chạy trên ảnh đã tải xong; ba ảnh kể chuyện được tải sẵn để tránh đổi sang khung trống.
+
 ## Bắt đầu
 
 Yêu cầu Node.js 22.12+; `.nvmrc` dùng Node 22. Nếu dùng nvm trên macOS/Linux, chạy `nvm use`; với nvm-windows, chọn bản Node 22 đã cài bằng `nvm use <version>`.

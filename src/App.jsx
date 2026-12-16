@@ -16,14 +16,16 @@ import MaterialStudio from './components/MaterialStudio.jsx';
 import BriefDialog from './components/BriefDialog.jsx';
 import MotionTitle from './components/MotionTitle.jsx';
 
-function Photo({ item, alt, className = '', eager = false }) {
+function Photo({ item, alt, className = '', eager = false, preload = false }) {
   return (
     <figure className={`photo ${className}`}>
       <img
         src={item.src}
         alt={alt}
-        loading={eager ? 'eager' : 'lazy'}
+        loading={eager || preload ? 'eager' : 'lazy'}
         fetchPriority={eager ? 'high' : 'auto'}
+        decoding="async"
+        onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
         width="1600"
         height="1000"
       />
@@ -301,6 +303,7 @@ export default function App() {
                   <Photo
                     item={item}
                     alt={[t.heroCaption, t.workshopText, t.uniformCaptions[0]][index]}
+                    preload
                   />
                 </div>
               ))}

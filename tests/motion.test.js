@@ -35,6 +35,10 @@ function fixture() {
   });
   const layer = element(-200, 300);
   const images = [element(), element(), element()];
+  images.forEach((image) => {
+    image.resource = { complete: true, naturalWidth: 1600 };
+    image.querySelector = () => image.resource;
+  });
   const steps = [element(-400), element(250), element(900)];
   const root = Object.assign(element(), {
     contains: (target) => targets.includes(target),
@@ -78,6 +82,8 @@ function fixture() {
     },
     cancelAnimationFrame: (id) => frames.delete(id),
   };
+  root.addEventListener = view.addEventListener;
+  root.removeEventListener = view.removeEventListener;
   const flush = () => {
     const pending = [...frames.values()];
     frames.clear();
@@ -150,4 +156,24 @@ test('Browsers without observers keep content visible', () => {
   assert.ok(f.targets.every((target) => !target.classList.contains('motion-reveal')));
   stop();
   assert.equal(f.root.classList.contains('motion-full'), false);
+});
+
+test('Storytelling keeps the current photo until the next image has loaded successfully', () => {
+  const f = fixture();
+  f.images[1].resource.complete = false;
+  const stop = setupScrollMotion(f.root, f.view);
+  f.flush();
+  assert.notEqual(f.images[1].dataset.active, 'true');
+  f.images[1].resource.complete = true;
+  f.images[1].resource.naturalWidth = 0;
+  f.listeners.get('load').callback();
+  f.flush();
+  assert.notEqual(f.images[1].dataset.active, 'true');
+  f.images[1].resource.naturalWidth = 1600;
+  f.listeners.get('load').callback();
+  f.flush();
+  assert.equal(f.images[1].dataset.active, 'true');
+  assert.equal(f.images[1].inert, false);
+  stop();
+  assert.equal(f.listeners.size, 0);
 });

@@ -37,6 +37,13 @@ test('The full page renders all customer journeys in EN, VI and DE', async (cont
     assert.ok(html.includes('/images/gaea/workshop-gaea.jpg'));
     assert.ok(html.includes('/images/gaea/uniform-gaea.jpg'));
     assert.ok(html.includes('/images/gaea/merchandise-gaea.jpg'));
+    const storyImages = html.slice(
+      html.indexOf('class="story-images"'),
+      html.indexOf('class="story-copy"'),
+    );
+    const images = [...storyImages.matchAll(/<img\b[^>]+>/g)];
+    assert.equal(images.length, 3);
+    for (const [image] of images) assert.match(image, /loading="eager"/);
     assert.ok(html.includes('https://www.facebook.com/hiflexrecycle/'));
     assert.doesNotMatch(html, /gaea-hero\.png|RE:FORM/);
   }
