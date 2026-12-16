@@ -4,6 +4,8 @@ Concept tái định vị GAEA ra quốc tế bằng React + Vite theo hướng 
 
 Repository: [Natlife/gaea-reform](https://github.com/Natlife/gaea-reform).
 
+Chuyển động gồm reveal/fade-up theo cuộn, stagger, mở ảnh bằng mask, tiêu đề và slogan theo dòng, parallax nhẹ ở hero/workshop, hover zoom ảnh sản phẩm và ba ảnh sticky theo tiến độ đọc câu chuyện trên desktop. Dùng CSS và API trình duyệt, không thêm thư viện animation. Tự tắt hiệu ứng theo `prefers-reduced-motion`; nội dung vẫn hiện khi không có hỗ trợ observer. Trên màn hình nhỏ, phần câu chuyện dùng bố cục tĩnh.
+
 ## Bắt đầu
 
 Yêu cầu Node.js 22.12+; `.nvmrc` dùng Node 22. Nếu dùng nvm trên macOS/Linux, chạy `nvm use`; với nvm-windows, chọn bản Node 22 đã cài bằng `nvm use <version>`.

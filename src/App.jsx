@@ -9,10 +9,12 @@ import {
   buildPassportUrl,
 } from './lib/locale.js';
 import { useDialog } from './lib/useDialog.js';
+import { useScrollMotion } from './lib/useScrollMotion.js';
 import { Symbol, Wordmark } from './components/Brand.jsx';
 import Tabs from './components/Tabs.jsx';
 import MaterialStudio from './components/MaterialStudio.jsx';
 import BriefDialog from './components/BriefDialog.jsx';
+import MotionTitle from './components/MotionTitle.jsx';
 
 function Photo({ item, alt, className = '', eager = false }) {
   return (
@@ -35,6 +37,7 @@ function Photo({ item, alt, className = '', eager = false }) {
 }
 
 export default function App() {
+  const motionRoot = useScrollMotion();
   const [lang, setLang] = useState(() => getInitialLanguage(location.search));
   const [menu, setMenu] = useState(false),
     [line, setLine] = useState(() => getInitialProductLine(location.search)),
@@ -149,15 +152,11 @@ export default function App() {
           </button>
         </div>
       </header>
-      <main id="main">
+      <main id="main" ref={motionRoot}>
         <section className="hero">
           <div className="hero-copy">
             <p className="eyebrow">{t.heroLabel}</p>
-            <h1>
-              {t.hero[0]}
-              <br />
-              <span>{t.hero[1]}</span>
-            </h1>
+            <MotionTitle as="h1">{t.hero}</MotionTitle>
             <p className="hero-intro">{t.heroIntro}</p>
             <div className="button-row">
               <a href="#collections" className="button button-dark">
@@ -168,11 +167,11 @@ export default function App() {
               </button>
             </div>
             <div className="hero-bottom">
-              <span>{t.masterSlogan}</span>
+              <MotionTitle as="span">{t.masterSlogan}</MotionTitle>
               <Symbol />
             </div>
           </div>
-          <div className="hero-visual">
+          <div className="hero-visual" data-parallax>
             <Photo item={media.tote} alt={t.heroCaption} eager />
             <div className="hero-note">
               <span className="eyebrow">
@@ -200,7 +199,7 @@ export default function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">{t.collectionLabel}</p>
-              <h2>{t.collectionTitle}</h2>
+              <MotionTitle>{t.collectionTitle}</MotionTitle>
             </div>
             <p>{t.collectionIntro}</p>
           </div>
@@ -243,7 +242,7 @@ export default function App() {
         <section id="collective" className="section corporate">
           <div className="corporate-intro">
             <p className="eyebrow">{t.corporateLabel}</p>
-            <h2>{t.corporateTitle}</h2>
+            <MotionTitle>{t.corporateTitle}</MotionTitle>
             <p>{t.corporateIntro}</p>
             <div className="button-row">
               <button className="button button-turquoise" onClick={() => openBrief()}>
@@ -269,11 +268,11 @@ export default function App() {
             </div>
           </div>
         </section>
-        <section id="workshops" className="workshops">
+        <section id="workshops" className="workshops" data-parallax>
           <Photo item={media.workshop} alt={t.workshopText} />
           <div className="workshop-copy">
             <p className="eyebrow">{t.workshopLabel}</p>
-            <h2>{t.workshopTitle}</h2>
+            <MotionTitle>{t.workshopTitle}</MotionTitle>
             <p>{t.workshopText}</p>
             <ul className="workshop-tags">
               {t.workshopTags.map((tag) => (
@@ -289,20 +288,44 @@ export default function App() {
         <section id="story" className="section story">
           <div>
             <p className="eyebrow">{t.storyLabel}</p>
-            <h2>{t.storyTitle}</h2>
-            <Symbol className="story-symbol" />
+            <MotionTitle>{t.storyTitle}</MotionTitle>
+            <div className="story-images">
+              {[media.tote, media.studio, media.visitors].map((item, index) => (
+                <div
+                  className="story-image"
+                  key={item.src}
+                  data-story-image
+                  data-active={String(index === 0)}
+                  inert={index !== 0}
+                >
+                  <Photo
+                    item={item}
+                    alt={[t.heroCaption, t.workshopText, t.uniformCaptions[0]][index]}
+                  />
+                </div>
+              ))}
+            </div>
           </div>
           <div className="story-copy">
-            <p className="lead">{t.storyText}</p>
-            {t.storyParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {[
+              [t.storyText, ...t.storyParagraphs.slice(0, 3)],
+              t.storyParagraphs.slice(3, 6),
+              t.storyParagraphs.slice(6),
+            ].map((paragraphs, index) => (
+              <div className="story-step" data-story-step key={index}>
+                {paragraphs.map((paragraph, i) => (
+                  <p className={index === 0 && i === 0 ? 'lead' : undefined} key={paragraph}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             ))}
           </div>
         </section>
         <section id="passport" className="section passport-section">
           <div>
             <p className="eyebrow">{t.passportLabel}</p>
-            <h2>{t.passportTitle}</h2>
+            <MotionTitle>{t.passportTitle}</MotionTitle>
             <p>{t.passportText}</p>
             <button className="text-link" onClick={() => setPassportOpen(true)}>
               {t.passportCta}
@@ -348,7 +371,7 @@ export default function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">{t.brandLabel}</p>
-              <h2>{t.brandTitle}</h2>
+              <MotionTitle>{t.brandTitle}</MotionTitle>
             </div>
             <p>{t.brandText}</p>
           </div>
@@ -466,7 +489,7 @@ export default function App() {
         <section className="section research">
           <div>
             <p className="eyebrow">{t.researchLabel}</p>
-            <h2>{t.researchTitle}</h2>
+            <MotionTitle>{t.researchTitle}</MotionTitle>
           </div>
           <div>
             <p>{t.researchText}</p>
@@ -500,7 +523,7 @@ export default function App() {
         <div className="footer-top">
           <div>
             <p className="eyebrow">CARRY THE STORY FORWARD.</p>
-            <h2>{t.contactTitle}</h2>
+            <MotionTitle>{t.contactTitle}</MotionTitle>
             <p>{t.contactText}</p>
           </div>
           <a className="button button-dark" href={fanpage} target="_blank" rel="noreferrer">

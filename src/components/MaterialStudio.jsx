@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { lineNames } from '../content.js';
 import Tabs from './Tabs.jsx';
+import MotionTitle from './MotionTitle.jsx';
 
 function Artwork() {
   return (
@@ -48,7 +49,7 @@ export default function MaterialStudio({ t, line, onLineChange }) {
       <div className="section-heading">
         <div>
           <p className="eyebrow">{t.studioLabel}</p>
-          <h2>{t.studioTitle}</h2>
+          <MotionTitle>{t.studioTitle}</MotionTitle>
         </div>
         <p>{t.studioIntro}</p>
       </div>
