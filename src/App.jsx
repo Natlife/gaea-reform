@@ -294,16 +294,9 @@ export default function App() {
           </div>
           <div className="story-copy">
             <p className="lead">{t.storyText}</p>
-            <p>{t.storyText2}</p>
-            <div className="story-values">
-              {t.storyValues.map(([title, description]) => (
-                <div key={title}>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-              ))}
-            </div>
-            <p className="fine-print">{t.storySource}</p>
+            {t.storyParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </section>
         <section id="passport" className="section passport-section">

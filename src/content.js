@@ -177,17 +177,21 @@ export const copy = {
     workshopTags: ['Hands-on making', 'Material stories', 'A human connection'],
     workshopNote:
       'Ask GAEA for current availability, location, language support and group arrangements.',
-    storyLabel: 'THE PURPOSE STAYS. THE EXPRESSION EVOLVES.',
-    storyTitle: 'New perspective.\nSame pair of values.',
-    storyText:
-      'Established in 2023, GAEA – Upcycling from Waste is a Vietnamese social enterprise connecting the reuse of materials with employment opportunities for women in rural communities facing difficult circumstances.',
-    storyText2:
-      'This new identity brings that purpose into a more open, international design language. Material histories stay visible. The skills of the people who make stay at the heart of the story.',
-    storyValues: [
-      ['Materials', 'See possibility beyond a first use.'],
-      ['People', 'Recognize skill, creativity and agency.'],
+    storyLabel: 'Brand Story',
+    storyTitle: 'Every ending is another beginning.',
+    storyText: 'Every material carries a story.',
+    storyParagraphs: [
+      'Some materials have travelled through cities and sheltered people from the rain. Others have been left behind when their original purpose seemed to have come to an end.',
+      'At GAEA, we see something different.',
+      'We see new possibilities.',
+      'Born in Vietnam, GAEA brings together forgotten materials, creative design thinking and the skilled hands of women in rural communities to create everyday products with a new purpose.',
+      'Each product holds traces of a journey already travelled while opening up possibilities for the next. Every material, every combination and every hand that shapes a piece helps write a story of its own.',
+      'We believe good design goes beyond appearance and function. It is also about the value it can create – for materials, for the people who make the products and for all of our lives.',
+      'With GAEA, choosing a product is more than a choice of style or use. It is a way to express respect for resources, people and lasting values.',
+      'Because the things we carry can reflect the values we choose.',
+      'And what once seemed like an ending can become the beginning of something meaningful.',
+      'GAEA. Life, Reimagined.',
     ],
-    storySource: 'Discover GAEA in the Techfest 2024 yearbook and GI Accelerator 2025.',
     passportLabel: 'EVERY PIECE HAS A BEFORE.',
     passportTitle: 'The story behind\nwhat you carry.',
     passportText:
@@ -337,17 +341,21 @@ export const copy = {
     workshopTags: ['Trải nghiệm thủ công', 'Câu chuyện vật liệu', 'Kết nối con người'],
     workshopNote:
       'Liên hệ GAEA để xác nhận lịch, địa điểm, ngôn ngữ hỗ trợ và cách tổ chức cho nhóm.',
-    storyLabel: 'GIÁ TRỊ TIẾP NỐI. DIỆN MẠO TIẾN XA.',
-    storyTitle: 'Góc nhìn mới.\nGiá trị vẹn nguyên.',
-    storyText:
-      'Thành lập năm 2023, GAEA – Upcycling from Waste là doanh nghiệp xã hội Việt Nam kết nối việc tận dụng vật liệu với cơ hội việc làm cho phụ nữ nông thôn có hoàn cảnh khó khăn.',
-    storyText2:
-      'Nhận diện mới đưa tinh thần ấy vào ngôn ngữ thiết kế cởi mở, hướng tới quốc tế. Lịch sử vật liệu được giữ lại. Tay nghề của người làm tiếp tục ở trung tâm câu chuyện.',
-    storyValues: [
-      ['Vật liệu', 'Nhìn thấy khả năng sau công năng đầu tiên.'],
-      ['Con người', 'Ghi nhận tay nghề, sáng tạo và năng lực.'],
+    storyLabel: 'Câu chuyện thương hiệu (Brand Story)',
+    storyTitle: 'Every ending is another beginning.',
+    storyText: 'Mỗi vật liệu đều mang trong mình một câu chuyện.',
+    storyParagraphs: [
+      'Có những vật liệu từng đi qua những thành phố, từng che chở con người khỏi những cơn mưa. Cũng có những vật liệu bị bỏ lại khi công năng ban đầu tưởng chừng đã kết thúc.',
+      'Tại GAEA, chúng tôi nhìn thấy một điều khác.',
+      'Đó là những khả năng mới.',
+      'Ra đời tại Việt Nam, GAEA kết nối những vật liệu bị lãng quên, tư duy thiết kế sáng tạo và đôi bàn tay khéo léo của phụ nữ tại các cộng đồng nông thôn để tạo nên những sản phẩm phục vụ đời sống hằng ngày với một mục đích mới.',
+      'Mỗi sản phẩm lưu giữ dấu vết của hành trình đã qua, đồng thời mở ra những khả năng cho hành trình tiếp theo. Mỗi chất liệu, mỗi cách kết hợp và mỗi bàn tay tạo nên sản phẩm đều góp phần viết nên một câu chuyện riêng.',
+      'Chúng tôi tin rằng thiết kế tốt không chỉ nằm ở vẻ ngoài hay công năng, mà còn ở những giá trị nó có thể tạo ra – cho vật liệu, cho người làm ra sản phẩm và cho cuộc sống của mỗi chúng ta.',
+      'Với GAEA, lựa chọn một sản phẩm không chỉ là lựa chọn về kiểu dáng hay công dụng, mà còn là cách mỗi người thể hiện sự trân trọng đối với tài nguyên, con người và những giá trị bền vững.',
+      'Bởi những món đồ chúng ta mang theo có thể phản ánh những giá trị chúng ta lựa chọn.',
+      'Và điều từng được xem là kết thúc có thể trở thành khởi đầu của một điều ý nghĩa.',
+      'GAEA. Life, Reimagined.',
     ],
-    storySource: 'Tìm hiểu thêm về GAEA qua Kỷ yếu Techfest 2024 và GI Accelerator 2025.',
     passportLabel: 'MỖI MÓN ĐỒ ĐỀU CÓ MỘT TRƯỚC ĐÓ.',
     passportTitle: 'Câu chuyện phía sau\nđiều bạn mang theo.',
     passportText:
@@ -503,17 +511,21 @@ export const copy = {
     workshopTags: ['Handwerk erleben', 'Materialgeschichten', 'Persönliche Begegnungen'],
     workshopNote:
       'Verfügbarkeit, Ort, Sprachunterstützung und Gruppenangebote bitte direkt bei GAEA erfragen.',
-    storyLabel: 'DER ANTRIEB BLEIBT. DER AUSDRUCK ENTWICKELT SICH.',
-    storyTitle: 'Neue Perspektive.\nVertraute Werte.',
-    storyText:
-      'GAEA – Upcycling from Waste wurde 2023 als vietnamesisches Sozialunternehmen gegründet. Es verbindet die Wiederverwendung von Materialien mit Beschäftigungsmöglichkeiten für Frauen in ländlichen Gemeinden in schwierigen Lebenssituationen.',
-    storyText2:
-      'Die neue Identität übersetzt diesen Antrieb in eine offene, internationale Designsprache. Materialgeschichten bleiben sichtbar. Das Können der Menschen bleibt im Mittelpunkt.',
-    storyValues: [
-      ['Materialien', 'Möglichkeiten nach der ersten Nutzung sehen.'],
-      ['Menschen', 'Können, Kreativität und Selbstbestimmung anerkennen.'],
+    storyLabel: 'Unsere Markengeschichte',
+    storyTitle: 'Jedes Ende ist ein neuer Anfang.',
+    storyText: 'Jedes Material trägt eine Geschichte in sich.',
+    storyParagraphs: [
+      'Manche Materialien sind durch Städte gereist und haben Menschen vor Regen geschützt. Andere wurden zurückgelassen, als ihr ursprünglicher Zweck erfüllt schien.',
+      'Bei GAEA sehen wir etwas anderes.',
+      'Wir sehen neue Möglichkeiten.',
+      'GAEA entstand in Vietnam und verbindet vergessene Materialien, kreative Designideen und die geschickten Hände von Frauen in ländlichen Gemeinschaften, um Alltagsprodukte mit einer neuen Bestimmung zu schaffen.',
+      'Jedes Produkt bewahrt die Spuren einer vergangenen Reise und eröffnet zugleich Möglichkeiten für die nächste. Jedes Material, jede Kombination und jede Hand, die ein Stück gestaltet, schreibt an seiner ganz eigenen Geschichte mit.',
+      'Wir glauben, dass gutes Design über Aussehen und Funktion hinausgeht. Es zeigt sich auch in dem Wert, den es schaffen kann – für Materialien, für die Menschen, die die Produkte herstellen, und für unser aller Leben.',
+      'Ein Produkt von GAEA zu wählen, ist mehr als eine Entscheidung für einen Stil oder einen Nutzen. Es ist auch ein Ausdruck der Wertschätzung für Ressourcen, Menschen und nachhaltige Werte.',
+      'Denn die Dinge, die wir bei uns tragen, können die Werte widerspiegeln, für die wir uns entscheiden.',
+      'Und was einst wie ein Ende erschien, kann zum Anfang von etwas Bedeutungsvollem werden.',
+      'GAEA. Life, Reimagined.',
     ],
-    storySource: 'Mehr über GAEA im Techfest-Jahrbuch 2024 und bei GI Accelerator 2025.',
     passportLabel: 'JEDES STÜCK HAT EIN DAVOR.',
     passportTitle: 'Die Geschichte hinter\ndem, was Sie begleitet.',
     passportText:
