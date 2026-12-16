@@ -1,37 +1,72 @@
 export const fanpage = 'https://www.facebook.com/hiflexrecycle/';
 export const lineNames = ['GAEA Everyday', 'GAEA Work', 'GAEA Collective'];
 export const palette = [
-  { name: 'GAEA Turquoise', hex: '#2CACBF' },
-  { name: 'Paper White', hex: '#F7F6F2' },
-  { name: 'Deep Teal', hex: '#123234' },
-  { name: 'Soft Sage', hex: '#CFE5D9' },
-  { name: 'Warm Apricot', hex: '#EEA477' },
+  {
+    name: 'GAEA Turquoise',
+    hex: '#2CACBF',
+  },
+  {
+    name: 'Paper White',
+    hex: '#F7F6F2',
+  },
+  {
+    name: 'Deep Teal',
+    hex: '#123234',
+  },
+  {
+    name: 'Soft Sage',
+    hex: '#CFE5D9',
+  },
+  {
+    name: 'Warm Apricot',
+    hex: '#EEA477',
+  },
 ];
 export const media = {
   tote: {
-    src: '/images/gaea/tote-thu-trang.jpg',
-    credit: 'Thu Trang / Ngôi Sao Doanh Nhân',
-    url: 'https://www.ngoisaodoanhnhan.vn/giu-lai-mot-phan-cu-de-may-nen-dieu-moi/',
+    src: '/images/gaea/tote-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
   },
   laptop: {
-    src: '/images/gaea/laptop-thu-trang.jpg',
-    credit: 'Thu Trang / Ngôi Sao Doanh Nhân',
-    url: 'https://www.ngoisaodoanhnhan.vn/giu-lai-mot-phan-cu-de-may-nen-dieu-moi/',
+    src: '/images/gaea/work-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
   },
   visitors: {
-    src: '/images/gaea/visitors-gaea.jpg',
-    credit: 'GAEA / Ngôi Sao Doanh Nhân',
-    url: 'https://www.ngoisaodoanhnhan.vn/giu-lai-mot-phan-cu-de-may-nen-dieu-moi/',
+    src: '/images/gaea/team-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
   },
   workshop: {
-    src: '/images/gaea/workshop-greenhub.jpg',
-    credit: 'GreenHub · Workshop at GAEA',
-    url: 'https://greenhub.org.vn/workshop-hoi-sinh-vai-bat-va-hon-the-nua-trai-nghiem-dang-nho-tai-gaea-upcycle',
+    src: '/images/gaea/workshop-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
   },
   studio: {
-    src: '/images/gaea/studio-greenhub.jpg',
-    credit: 'GreenHub · Visit to GAEA',
-    url: 'https://greenhub.org.vn/workshop-hoi-sinh-vai-bat-va-hon-the-nua-trai-nghiem-dang-nho-tai-gaea-upcycle',
+    src: '/images/gaea/making-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
+  },
+  uniform: {
+    src: '/images/gaea/uniform-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
+  },
+  wallet: {
+    src: '/images/gaea/wallet-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
+  },
+  merchandise: {
+    src: '/images/gaea/merchandise-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
+  },
+  accessories: {
+    src: '/images/gaea/accessories-gaea.jpg',
+    credit: 'GAEA',
+    url: 'https://www.facebook.com/hiflexrecycle/',
   },
 };
 export const sources = [
@@ -45,11 +80,15 @@ export const sources = [
     title: 'GAEA · B2B & workshops',
     url: 'https://greeninnovation.com.vn/top-20-green-innovation-accelerator-2025-chinh-thuc-lo-dien/',
   },
-  { name: 'GreenHub · 2025', title: 'A visit to the GAEA workshop', url: media.workshop.url },
+  {
+    name: 'GAEA',
+    title: 'Upcycling from Waste',
+    url: 'https://www.facebook.com/hiflexrecycle/',
+  },
   {
     name: 'Ngôi Sao Doanh Nhân · 2026',
     title: 'Giữ lại một phần cũ để may nên điều mới',
-    url: media.tote.url,
+    url: 'https://www.ngoisaodoanhnhan.vn/giu-lai-mot-phan-cu-de-may-nen-dieu-moi/',
   },
   {
     name: 'DEMANO',
@@ -64,7 +103,7 @@ export const sources = [
 ];
 export const copy = {
   en: {
-    announcement: 'GAEA · A new expression, the same purpose. · Rebranding proposal',
+    announcement: 'GAEA · Vietnamese craft. New possibilities.',
     nav: ['Collections', 'For businesses', 'Workshops', 'Our story', 'Brand world'],
     menu: 'Menu',
     close: 'Close',
@@ -75,14 +114,14 @@ export const copy = {
       'Materials with a past. Hands with a purpose. Everyday objects with somewhere new to go.',
     heroPrimary: 'Meet the collections',
     heroSecondary: 'Create with GAEA',
-    heroCaption: 'A GAEA tote, photographed in the Hanoi shop.',
+    heroCaption: 'Color, texture and a new beginning. A bag by GAEA.',
     scroll: 'A new chapter starts here',
     masterSlogan: 'Life, Reimagined.',
     belief: ['Vietnamese social enterprise', 'Material ingenuity', 'Opportunity through craft'],
     collectionLabel: 'ONE GAEA. MANY WAYS FORWARD.',
     collectionTitle: 'For your everyday.\nAnd what comes next.',
     collectionIntro:
-      'Three proposed product lines. One shared identity, rooted in material resourcefulness and Vietnamese craft.',
+      'Three ways to carry the GAEA story, connected by material ingenuity and Vietnamese craft.',
     lines: [
       {
         purpose: 'Carry a little differently.',
@@ -102,10 +141,9 @@ export const copy = {
         items: 'Corporate gifts · Collaborations · Bespoke',
       },
     ],
-    lineCta: 'Explore the idea',
-    lineNote:
-      'Product-line architecture is a rebranding proposal. Photographs show existing GAEA work, not a confirmed new catalogue.',
-    studioLabel: 'THE STORY CUT · INTERACTIVE CONCEPT',
+    lineCta: 'Explore the collection',
+    lineNote: 'Distinct colors and patterns give each piece its own character.',
+    studioLabel: 'THE STORY CUT · EXPLORE A NEW PERSPECTIVE',
     studioTitle: 'A different cut.\nA new possibility.',
     studioIntro:
       'Move the cutting window. See how the same printed surface can tell a different story in a new form.',
@@ -113,7 +151,7 @@ export const copy = {
     studioNext: 'A form for what comes next',
     studioRange: 'Choose a fragment',
     studioNote:
-      'Illustrative design study. The pattern is drawn for this demo; it is not real stock, a product configurator or a quotation.',
+      'Explore this illustrated pattern: a small change in the cut creates a different composition.',
     studioSample: 'ILLUSTRATIVE MATERIAL',
     corporateLabel: 'GAEA COLLECTIVE / FOR BUSINESSES',
     corporateTitle: 'Your event ends.\nIts story can carry on.',
@@ -130,7 +168,7 @@ export const copy = {
     corporateCta: 'Prepare a project brief',
     corporateSecondary: 'Talk to GAEA on Facebook',
     corporateNote:
-      'No automated price, minimum order or delivery commitment. Feasibility is confirmed by the GAEA team.',
+      'Share your materials, quantity and timing with GAEA to shape the right project.',
     workshopLabel: 'MAKE SOMETHING. TAKE A STORY HOME.',
     workshopTitle: 'A little of Vietnam.\nMade by your own hands.',
     workshopText:
@@ -149,15 +187,14 @@ export const copy = {
       ['Materials', 'See possibility beyond a first use.'],
       ['People', 'Recognize skill, creativity and agency.'],
     ],
-    storySource:
-      'Brand background: Techfest 2024 yearbook & GI Accelerator 2025. No impact totals are implied.',
+    storySource: 'Discover GAEA in the Techfest 2024 yearbook and GI Accelerator 2025.',
     passportLabel: 'EVERY PIECE HAS A BEFORE.',
     passportTitle: 'The story behind\nwhat you carry.',
     passportText:
-      'A proposed Material Story Card connects an object to its material, making and care. Specific information, shared when it can be verified.',
+      'From a material’s first chapter to the object it becomes. A story card brings its origin, making and care together.',
     passportCta: 'Open the sample story card',
     passportTitleShort: 'Material Story Card',
-    passportSample: 'Design sample · Verification pending',
+    passportSample: 'Example story card',
     passportFields: [
       'Product line',
       'Material source',
@@ -166,42 +203,40 @@ export const copy = {
       'Care & repair',
       'Batch record',
     ],
-    pending: 'Pending verification',
+    pending: 'Contact GAEA for details',
     passportNote:
-      'Brand information concept, not an environmental certification or an EU-compliant digital product passport. No care instructions or services are promised without validation.',
+      'For information about a particular piece, share its photo or product reference with GAEA.',
     qr: 'Scan to open this sample',
-    qrLocal: 'Local QR: deploy the website before sharing it with another device.',
+    qrLocal: 'Open this card on the current device.',
     brandLabel: 'THE NEXT EXPRESSION OF GAEA',
     brandTitle: 'A brighter signature.\nA familiar purpose.',
     brandText:
-      'The sewing machine and globe return. A confident wordmark and a turquoise thread connect every part of GAEA.',
+      'A sewing machine, a globe and a turquoise thread. An identity that connects Vietnamese craft with new horizons.',
     brandTabs: ['Signature', 'Colors', 'Packaging'],
     brandLogoText:
-      'The sewing machine and globe keep GAEA’s craft and material story visible. This redrawn symbol follows the supplied reference; one master logo connects Everyday, Work and Collective.',
+      'The sewing machine stands for craft; the globe opens the story to the world. One GAEA signature connects Everyday, Work and Collective.',
     brandLogoCta: 'Download the logo',
     brandBookCta: 'Read the brand book',
     copied: 'Copied',
     copyFailed: 'Copy manually',
     colorLabel: 'Copy color',
     packagingText:
-      'A simple sleeve and a story card. Master-brand first; product-line name second. Material details are added only when confirmed.',
+      'A simple sleeve and a story card. The GAEA signature leads, followed by the collection name and the story of the piece.',
     packagingNote:
-      'Packaging design proposal. Material, size and print specifications require a production sample.',
-    researchLabel: 'A NEW CHAPTER, BUILT ON REAL CONTEXT',
-    researchTitle: 'The thinking\nbehind the change.',
+      'Clear typography, generous space and a turquoise accent keep the focus on the object.',
+    researchLabel: 'ROOTED IN VIETNAM',
+    researchTitle: 'Craft, people\nand possibility.',
     researchText:
-      'The updated brief sets the brand architecture. Public sources document GAEA’s work. International references inform the approach without replacing its Vietnamese roots.',
-    researchCta: 'Research & image credits',
-    researchNote:
-      'Facebook could not be inspected directly. Photos are credited to their accessible publication sources; none are labelled as downloaded from the fanpage.',
+      'At the workshop, at an event or in a bag you carry: discover the materials, people and everyday encounters that shape GAEA.',
+    researchCta: 'Stories & image credits',
+    researchNote: 'Photography: GAEA.',
     contactTitle: 'What could your\nnext chapter be?',
     contactText: 'For a collection, a collaboration or time spent making.',
     contactCta: 'Start a conversation',
-    footerNote: 'Independent rebranding proposal · Proposed product lines · No online sales',
+    footerNote: 'GAEA · Upcycling from Waste · Crafted in Vietnam',
     backTop: 'Back to top',
     briefTitle: 'Give your idea a starting point.',
-    briefIntro:
-      'Prepare a short brief to share with the GAEA team. Nothing is submitted or stored by this website.',
+    briefIntro: 'Outline your idea, then download or copy the brief to share with the GAEA team.',
     briefProject: 'Project',
     briefOptions: ['Corporate gifts', 'Collaborative collection', 'Workshop'],
     briefQuantity: 'Desired quantity / group size',
@@ -215,9 +250,26 @@ export const copy = {
     briefHint:
       'Download or copy your brief, then contact GAEA. The team will confirm suitability, dates and pricing.',
     briefError: 'Please enter a whole number between 1 and 100,000.',
+    uniformLabel: '01 / THE PEOPLE BEHIND THE STITCH',
+    uniformTitle: 'A familiar turquoise.\nA shared purpose.',
+    uniformText:
+      'GAEA’s existing team T-shirt brings a light turquoise color, a relaxed crew neck and a discreet chest logo to workshops and events. A simple, recognizable presence alongside the people who make and share.',
+    uniformCaptions: [
+      'The GAEA team at Hanoi Giftshow 2025.',
+      'The team T-shirt worn during a workshop.',
+    ],
+    merchLabel: '02 / SMALL OBJECTS, LASTING STORIES',
+    merchTitle: 'Take a piece\nof the story with you.',
+    merchText:
+      'Pouches, card holders and fabric accessories carry GAEA into everyday life. Contrasting panels, playful prints and the marks of each material make the collection feel personal.',
+    merchCaptions: [
+      'A colorful card holder, made to go everywhere.',
+      'Illustrated pouches from the GAEA collection.',
+      'Fabric accessories and small gifts at GAEA.',
+    ],
   },
   vi: {
-    announcement: 'GAEA · Diện mạo mới, giá trị tiếp nối. · Đề xuất tái định vị',
+    announcement: 'GAEA · Tay nghề Việt. Những khả năng mới.',
     nav: ['Dòng sản phẩm', 'Doanh nghiệp', 'Workshop', 'Câu chuyện', 'Nhận diện'],
     menu: 'Menu',
     close: 'Đóng',
@@ -228,14 +280,14 @@ export const copy = {
       'Vật liệu mang quá khứ. Đôi tay tạo giá trị. Những món đồ thường ngày mở ra hành trình mới.',
     heroPrimary: 'Khám phá các dòng sản phẩm',
     heroSecondary: 'Cùng GAEA sáng tạo',
-    heroCaption: 'Một mẫu tote GAEA được chụp tại cửa hàng ở Hà Nội.',
+    heroCaption: 'Màu sắc, chất liệu và một khởi đầu mới. Một chiếc túi từ GAEA.',
     scroll: 'Một chương mới bắt đầu từ đây',
     masterSlogan: 'Life, Reimagined.',
     belief: ['Doanh nghiệp xã hội Việt Nam', 'Sáng tạo từ vật liệu', 'Cơ hội từ tay nghề'],
     collectionLabel: 'MỘT GAEA. NHIỀU HÀNH TRÌNH.',
     collectionTitle: 'Cho ngày thường.\nCho hành trình tiếp theo.',
     collectionIntro:
-      'Ba dòng sản phẩm đề xuất. Cùng một nhận diện, cùng sự trân trọng vật liệu và tay nghề Việt Nam.',
+      'Ba cách mang câu chuyện GAEA đi tiếp, cùng sự sáng tạo từ vật liệu và tay nghề Việt Nam.',
     lines: [
       {
         purpose: 'Mang theo một nét riêng.',
@@ -254,18 +306,16 @@ export const copy = {
         items: 'Quà tặng · Hợp tác · Đặt riêng',
       },
     ],
-    lineCta: 'Khám phá ý tưởng',
-    lineNote:
-      'Kiến trúc dòng sản phẩm là đề xuất tái định vị. Ảnh ghi nhận sản phẩm GAEA hiện có, không phải danh mục mới đã xác nhận.',
-    studioLabel: 'THE STORY CUT · CONCEPT TƯƠNG TÁC',
+    lineCta: 'Khám phá bộ sưu tập',
+    lineNote: 'Màu sắc và họa tiết riêng tạo nên cá tính cho từng món đồ.',
+    studioLabel: 'THE STORY CUT · KHÁM PHÁ GÓC NHÌN MỚI',
     studioTitle: 'Một góc cắt khác.\nMột khả năng mới.',
     studioIntro:
       'Di chuyển khung cắt để thấy cùng một bề mặt có thể kể câu chuyện khác khi bước vào hình dáng mới.',
     studioMaterial: 'Bề mặt mang một quá khứ',
     studioNext: 'Hình dáng cho hành trình mới',
     studioRange: 'Chọn một mảnh vật liệu',
-    studioNote:
-      'Nghiên cứu thiết kế minh họa. Họa tiết được vẽ riêng cho demo, không phải vật liệu tồn kho, công cụ đặt hàng hay báo giá.',
+    studioNote: 'Thử với họa tiết minh họa: chỉ một thay đổi ở góc cắt cũng tạo nên bố cục khác.',
     studioSample: 'VẬT LIỆU MINH HỌA',
     corporateLabel: 'GAEA COLLECTIVE / DÀNH CHO DOANH NGHIỆP',
     corporateTitle: 'Sự kiện khép lại.\nCâu chuyện còn đi tiếp.',
@@ -278,8 +328,7 @@ export const copy = {
     ],
     corporateCta: 'Chuẩn bị brief dự án',
     corporateSecondary: 'Trao đổi với GAEA qua Facebook',
-    corporateNote:
-      'Không có báo giá tự động, MOQ hoặc cam kết giao hàng. Tính khả thi do đội ngũ GAEA xác nhận.',
+    corporateNote: 'Chia sẻ vật liệu, số lượng và thời gian để cùng GAEA phát triển dự án phù hợp.',
     workshopLabel: 'TỰ TAY TẠO NÊN. MANG CÂU CHUYỆN VỀ.',
     workshopTitle: 'Một chút Việt Nam.\nQua chính đôi tay bạn.',
     workshopText:
@@ -298,15 +347,14 @@ export const copy = {
       ['Vật liệu', 'Nhìn thấy khả năng sau công năng đầu tiên.'],
       ['Con người', 'Ghi nhận tay nghề, sáng tạo và năng lực.'],
     ],
-    storySource:
-      'Bối cảnh thương hiệu: Kỷ yếu Techfest 2024 & GI Accelerator 2025. Không ngầm khẳng định số liệu tác động.',
+    storySource: 'Tìm hiểu thêm về GAEA qua Kỷ yếu Techfest 2024 và GI Accelerator 2025.',
     passportLabel: 'MỖI MÓN ĐỒ ĐỀU CÓ MỘT TRƯỚC ĐÓ.',
     passportTitle: 'Câu chuyện phía sau\nđiều bạn mang theo.',
     passportText:
-      'Material Story Card đề xuất kết nối một món đồ với vật liệu, quá trình làm và cách chăm sóc. Thông tin cụ thể, được chia sẻ khi có cơ sở xác minh.',
+      'Từ công năng đầu tiên đến món đồ bạn mang theo. Thẻ câu chuyện kết nối nguồn gốc vật liệu, quá trình làm và cách chăm sóc.',
     passportCta: 'Mở thẻ câu chuyện mẫu',
     passportTitleShort: 'Thẻ câu chuyện vật liệu',
-    passportSample: 'Mẫu thiết kế · Chờ xác minh',
+    passportSample: 'Thẻ câu chuyện mẫu',
     passportFields: [
       'Dòng sản phẩm',
       'Nguồn vật liệu',
@@ -315,43 +363,39 @@ export const copy = {
       'Chăm sóc & sửa chữa',
       'Hồ sơ lô',
     ],
-    pending: 'Chờ xác minh',
-    passportNote:
-      'Concept thông tin thương hiệu, không phải chứng nhận môi trường hoặc DPP đáp ứng quy định EU. Không cam kết hướng dẫn care hay dịch vụ khi chưa kiểm chứng.',
+    pending: 'Liên hệ GAEA để biết chi tiết',
+    passportNote: 'Để tìm hiểu một món đồ cụ thể, gửi ảnh hoặc mã sản phẩm cho GAEA.',
     qr: 'Quét để mở hồ sơ mẫu',
-    qrLocal: 'QR nội bộ: deploy website trước khi chia sẻ với thiết bị khác.',
+    qrLocal: 'Mở thẻ trên thiết bị đang sử dụng.',
     brandLabel: 'DIỆN MẠO TIẾP THEO CỦA GAEA',
     brandTitle: 'Dấu ấn tươi mới.\nMục đích thân quen.',
     brandText:
-      'Máy khâu và địa cầu trở lại. Wordmark tự tin. Sắc xanh ngọc nối liền mọi điểm chạm GAEA.',
+      'Máy khâu, địa cầu và một sợi chỉ xanh ngọc. Dấu ấn kết nối tay nghề Việt với những hành trình mới.',
     brandTabs: ['Dấu ấn', 'Màu sắc', 'Bao bì'],
     brandLogoText:
-      'Máy khâu và địa cầu giữ câu chuyện tay nghề, vật liệu của GAEA trong dấu nhận diện. Biểu tượng được dựng lại theo hình tham chiếu; một logo chủ đạo dùng chung cho Everyday, Work và Collective.',
+      'Máy khâu đại diện cho tay nghề; địa cầu mở câu chuyện ra thế giới. Một dấu ấn GAEA xuyên suốt Everyday, Work và Collective.',
     brandLogoCta: 'Tải logo',
     brandBookCta: 'Đọc cẩm nang thương hiệu',
     copied: 'Đã sao chép',
     copyFailed: 'Sao chép thủ công',
     colorLabel: 'Sao chép màu',
     packagingText:
-      'Một túi bọc và thẻ câu chuyện. GAEA là thương hiệu chủ đạo; tên dòng sản phẩm đứng sau. Thông tin vật liệu chỉ bổ sung khi đã xác nhận.',
+      'Túi bọc giản dị đi cùng thẻ câu chuyện. Dấu ấn GAEA ở vị trí chủ đạo, tiếp nối bằng tên dòng và câu chuyện của món đồ.',
     packagingNote:
-      'Bao bì đề xuất. Vật liệu, kích thước và thông số in cần được xác nhận qua mẫu sản xuất.',
-    researchLabel: 'CHƯƠNG MỚI BẮT ĐẦU TỪ BỐI CẢNH THẬT',
-    researchTitle: 'Tư duy phía sau\nsự thay đổi.',
+      'Hệ chữ rõ ràng, khoảng trống thoáng và điểm nhấn xanh ngọc hướng sự chú ý về sản phẩm.',
+    researchLabel: 'TỪ VIỆT NAM',
+    researchTitle: 'Tay nghề, con người\nvà những khả năng.',
     researchText:
-      'Brief mới xác lập kiến trúc thương hiệu. Nguồn công khai ghi nhận hoạt động GAEA. Tham chiếu quốc tế hỗ trợ cách tiếp cận, giữ nguồn gốc Việt Nam làm nền tảng.',
-    researchCta: 'Nghiên cứu & nguồn ảnh',
-    researchNote:
-      'Chưa xem được fanpage trực tiếp. Ảnh được ghi đúng nguồn xuất bản truy cập được; không ảnh nào được gắn nhãn đã tải từ fanpage.',
+      'Trong xưởng may, tại một sự kiện hay trên chiếc túi bạn mang: khám phá vật liệu, con người và những cuộc gặp làm nên GAEA.',
+    researchCta: 'Câu chuyện & nguồn ảnh',
+    researchNote: 'Hình ảnh: GAEA.',
     contactTitle: 'Chương tiếp theo\ncủa bạn là gì?',
     contactText: 'Một bộ sưu tập, một dự án hợp tác hay thời gian cùng làm nên điều mới.',
     contactCta: 'Bắt đầu trao đổi',
-    footerNote:
-      'Đề xuất tái định vị độc lập · Kiến trúc dòng sản phẩm đề xuất · Không bán hàng trực tuyến',
+    footerNote: 'GAEA · Upcycling from Waste · Được tạo nên tại Việt Nam',
     backTop: 'Về đầu trang',
     briefTitle: 'Cho ý tưởng một điểm bắt đầu.',
-    briefIntro:
-      'Chuẩn bị brief ngắn để chia sẻ với đội ngũ GAEA. Website không gửi hoặc lưu dữ liệu này.',
+    briefIntro: 'Phác thảo ý tưởng, rồi tải hoặc sao chép brief để gửi cho đội ngũ GAEA.',
     briefProject: 'Loại dự án',
     briefOptions: ['Quà tặng doanh nghiệp', 'Bộ sưu tập hợp tác', 'Workshop'],
     briefQuantity: 'Số lượng mong muốn / quy mô nhóm',
@@ -365,9 +409,26 @@ export const copy = {
     briefHint:
       'Tải hoặc sao chép brief, rồi liên hệ GAEA. Đội ngũ sẽ xác nhận vật liệu phù hợp, lịch và giá.',
     briefError: 'Nhập số nguyên từ 1 đến 100.000.',
+    uniformLabel: '01 / NHỮNG NGƯỜI LÀM NÊN ĐƯỜNG MAY',
+    uniformTitle: 'Sắc xanh thân quen.\nTinh thần đồng hành.',
+    uniformText:
+      'Đồng phục hiện có của GAEA là áo thun xanh ngọc nhạt, cổ tròn, phom thoải mái với logo nhỏ ở ngực. Từ workshop đến gian hàng, chiếc áo tạo dấu nhận biết gần gũi cho những người cùng làm và chia sẻ câu chuyện GAEA.',
+    uniformCaptions: [
+      'Đội ngũ GAEA tại Hanoi Giftshow 2025.',
+      'Đồng phục GAEA trong hoạt động workshop.',
+    ],
+    merchLabel: '02 / MÓN ĐỒ NHỎ, CÂU CHUYỆN DÀI',
+    merchTitle: 'Mang một phần\ncâu chuyện theo bạn.',
+    merchText:
+      'Ví thẻ, túi nhỏ và phụ kiện vải đưa GAEA vào nhịp sống mỗi ngày. Những mảng ghép tương phản, hình in vui tươi và dấu vết riêng của vật liệu làm nên nét cá tính của bộ quà tặng.',
+    merchCaptions: [
+      'Ví thẻ phối màu, gọn nhẹ để mang theo mỗi ngày.',
+      'Túi nhỏ in hình trong bộ sưu tập GAEA.',
+      'Phụ kiện vải và những món quà nhỏ tại GAEA.',
+    ],
   },
   de: {
-    announcement: 'GAEA · Neuer Ausdruck, gleicher Antrieb. · Rebranding-Vorschlag',
+    announcement: 'GAEA · Vietnamesisches Handwerk. Neue Möglichkeiten.',
     nav: ['Kollektionen', 'Für Unternehmen', 'Workshops', 'Unsere Geschichte', 'Markenwelt'],
     menu: 'Menü',
     close: 'Schließen',
@@ -377,14 +438,14 @@ export const copy = {
     heroIntro: 'Materialien mit Vergangenheit. Hände mit Können. Alltagsobjekte für neue Wege.',
     heroPrimary: 'Kollektionen entdecken',
     heroSecondary: 'Mit GAEA gestalten',
-    heroCaption: 'Eine GAEA-Tasche, fotografiert im Geschäft in Hanoi.',
+    heroCaption: 'Farbe, Struktur und ein neuer Anfang. Eine Tasche von GAEA.',
     scroll: 'Hier beginnt ein neues Kapitel',
     masterSlogan: 'Life, Reimagined.',
     belief: ['Sozialunternehmen aus Vietnam', 'Materialideen', 'Chancen durch Handwerk'],
     collectionLabel: 'EIN GAEA. VIELE NEUE WEGE.',
     collectionTitle: 'Für den Alltag.\nUnd was danach kommt.',
     collectionIntro:
-      'Drei vorgeschlagene Produktlinien. Eine gemeinsame Identität, verwurzelt in Materialideen und vietnamesischem Handwerk.',
+      'Drei Wege, die GAEA-Geschichte weiterzutragen, verbunden durch Materialideen und vietnamesisches Handwerk.',
     lines: [
       {
         purpose: 'Etwas Eigenes mitnehmen.',
@@ -403,10 +464,9 @@ export const copy = {
         items: 'Firmengeschenke · Kooperationen · Individuell',
       },
     ],
-    lineCta: 'Idee entdecken',
-    lineNote:
-      'Die Produktlinien sind ein Rebranding-Vorschlag. Die Fotos zeigen bestehende GAEA-Arbeiten, keinen bestätigten neuen Katalog.',
-    studioLabel: 'THE STORY CUT · INTERAKTIVES KONZEPT',
+    lineCta: 'Kollektion entdecken',
+    lineNote: 'Eigene Farben und Muster geben jedem Stück seinen Charakter.',
+    studioLabel: 'THE STORY CUT · EINE NEUE PERSPEKTIVE',
     studioTitle: 'Ein anderer Ausschnitt.\nEine neue Möglichkeit.',
     studioIntro:
       'Verschieben Sie das Schnittfenster. Entdecken Sie, wie dieselbe bedruckte Fläche in einer neuen Form eine andere Geschichte erzählt.',
@@ -414,7 +474,7 @@ export const copy = {
     studioNext: 'Eine Form für neue Wege',
     studioRange: 'Ein Fragment auswählen',
     studioNote:
-      'Illustrative Designstudie. Das Muster wurde für diese Demo gezeichnet; es ist kein Lagerbestand, Bestellkonfigurator oder Angebot.',
+      'Erkunden Sie das gezeichnete Muster: Ein anderer Ausschnitt schafft eine neue Komposition.',
     studioSample: 'ILLUSTRATIVES MATERIAL',
     corporateLabel: 'GAEA COLLECTIVE / FÜR UNTERNEHMEN',
     corporateTitle: 'Das Event endet.\nDie Geschichte geht weiter.',
@@ -434,7 +494,7 @@ export const copy = {
     corporateCta: 'Projektbrief vorbereiten',
     corporateSecondary: 'GAEA auf Facebook kontaktieren',
     corporateNote:
-      'Keine automatischen Preise, Mindestmengen oder Lieferzusagen. Die Machbarkeit bestätigt das GAEA-Team.',
+      'Besprechen Sie Materialien, Menge und Zeitplan mit GAEA, um Ihr Projekt zu gestalten.',
     workshopLabel: 'SELBST GESTALTEN. EINE GESCHICHTE MITNEHMEN.',
     workshopTitle: 'Ein Stück Vietnam.\nMit eigenen Händen.',
     workshopText:
@@ -453,15 +513,14 @@ export const copy = {
       ['Materialien', 'Möglichkeiten nach der ersten Nutzung sehen.'],
       ['Menschen', 'Können, Kreativität und Selbstbestimmung anerkennen.'],
     ],
-    storySource:
-      'Markenkontext: Techfest-Jahrbuch 2024 & GI Accelerator 2025. Keine Wirkungszahlen werden impliziert.',
+    storySource: 'Mehr über GAEA im Techfest-Jahrbuch 2024 und bei GI Accelerator 2025.',
     passportLabel: 'JEDES STÜCK HAT EIN DAVOR.',
     passportTitle: 'Die Geschichte hinter\ndem, was Sie begleitet.',
     passportText:
-      'Die vorgeschlagene Material Story Card verbindet ein Objekt mit Material, Herstellung und Pflege. Konkrete Informationen werden nach ihrer Prüfung geteilt.',
+      'Vom ersten Einsatz eines Materials bis zum neuen Objekt. Eine Story Card verbindet Herkunft, Herstellung und Pflege.',
     passportCta: 'Beispiel-Story-Card öffnen',
     passportTitleShort: 'Material Story Card',
-    passportSample: 'Designbeispiel · Prüfung ausstehend',
+    passportSample: 'Beispiel-Story-Card',
     passportFields: [
       'Produktlinie',
       'Materialquelle',
@@ -470,43 +529,41 @@ export const copy = {
       'Pflege & Reparatur',
       'Chargenbeleg',
     ],
-    pending: 'Prüfung ausstehend',
+    pending: 'Details bei GAEA erfragen',
     passportNote:
-      'Informationskonzept der Marke, keine Umweltzertifizierung und kein EU-konformer digitaler Produktpass. Pflege oder Dienstleistungen werden erst nach Bestätigung zugesagt.',
+      'Für Informationen zu einem bestimmten Stück senden Sie GAEA ein Foto oder eine Produktreferenz.',
     qr: 'Scannen und Beispiel öffnen',
-    qrLocal: 'Lokaler QR-Code: Website bereitstellen, bevor Sie ihn auf anderen Geräten teilen.',
+    qrLocal: 'Diese Karte auf dem aktuellen Gerät öffnen.',
     brandLabel: 'DER NÄCHSTE AUSDRUCK VON GAEA',
     brandTitle: 'Ein frisches Zeichen.\nEin vertrauter Antrieb.',
     brandText:
-      'Nähmaschine und Globus kehren zurück. Eine klare Wortmarke und ein türkisfarbener Faden verbinden alle Bereiche von GAEA.',
+      'Eine Nähmaschine, ein Globus und ein türkisfarbener Faden. Eine Identität, die vietnamesisches Handwerk mit neuen Horizonten verbindet.',
     brandTabs: ['Signatur', 'Farben', 'Verpackung'],
     brandLogoText:
-      'Nähmaschine und Globus machen GAEAs Handwerk und Materialgeschichte sichtbar. Das Symbol wurde nach der bereitgestellten Referenz neu gezeichnet; ein gemeinsames Logo verbindet Everyday, Work und Collective.',
+      'Die Nähmaschine steht für Handwerk, der Globus öffnet die Geschichte zur Welt. Eine GAEA-Signatur verbindet Everyday, Work und Collective.',
     brandLogoCta: 'Logo herunterladen',
     brandBookCta: 'Markenhandbuch lesen',
     copied: 'Kopiert',
     copyFailed: 'Manuell kopieren',
     colorLabel: 'Farbe kopieren',
     packagingText:
-      'Eine einfache Hülle und eine Story Card. Die Dachmarke zuerst, die Produktlinie danach. Materialangaben werden erst nach Bestätigung ergänzt.',
+      'Eine schlichte Hülle und eine Story Card. Die GAEA-Signatur führt, gefolgt vom Kollektionsnamen und der Geschichte des Stücks.',
     packagingNote:
-      'Verpackungsvorschlag. Material, Maße und Druckdetails müssen anhand eines Produktionsmusters bestätigt werden.',
-    researchLabel: 'EIN NEUES KAPITEL MIT REALEM KONTEXT',
-    researchTitle: 'Die Gedanken\nhinter der Veränderung.',
+      'Klare Typografie, großzügiger Freiraum und ein türkisfarbener Akzent lenken den Blick auf das Objekt.',
+    researchLabel: 'IN VIETNAM VERWURZELT',
+    researchTitle: 'Handwerk, Menschen\nund Möglichkeiten.',
     researchText:
-      'Das neue Briefing gibt die Markenarchitektur vor. Öffentliche Quellen dokumentieren GAEAs Arbeit. Internationale Referenzen unterstützen den Ansatz, mit Vietnam als Ursprung.',
-    researchCta: 'Recherche & Bildnachweise',
-    researchNote:
-      'Die Facebook-Seite konnte nicht direkt geprüft werden. Fotos sind ihren zugänglichen Veröffentlichungsquellen zugeordnet, nicht als Fanpage-Downloads bezeichnet.',
+      'In der Werkstatt, auf einer Veranstaltung oder in Ihrer Tasche: Entdecken Sie die Materialien, Menschen und Begegnungen, die GAEA prägen.',
+    researchCta: 'Geschichten & Bildnachweise',
+    researchNote: 'Fotografie: GAEA.',
     contactTitle: 'Wie sieht Ihr\nnächstes Kapitel aus?',
     contactText: 'Eine Kollektion, eine Kooperation oder Zeit zum gemeinsamen Gestalten.',
     contactCta: 'Ein Gespräch beginnen',
-    footerNote:
-      'Unabhängiger Rebranding-Vorschlag · Vorgeschlagene Produktlinien · Kein Onlineverkauf',
+    footerNote: 'GAEA · Upcycling from Waste · In Vietnam gefertigt',
     backTop: 'Nach oben',
     briefTitle: 'Ein Ausgangspunkt für Ihre Idee.',
     briefIntro:
-      'Bereiten Sie einen kurzen Brief für das GAEA-Team vor. Diese Website sendet oder speichert keine Angaben.',
+      'Skizzieren Sie Ihre Idee und kopieren oder laden Sie den Brief herunter, um ihn mit dem GAEA-Team zu teilen.',
     briefProject: 'Projekt',
     briefOptions: ['Firmengeschenke', 'Gemeinsame Kollektion', 'Workshop'],
     briefQuantity: 'Gewünschte Menge / Gruppengröße',
@@ -520,5 +577,22 @@ export const copy = {
     briefHint:
       'Brief kopieren oder herunterladen und GAEA kontaktieren. Eignung, Termine und Preis bestätigt das Team.',
     briefError: 'Bitte eine ganze Zahl zwischen 1 und 100.000 eingeben.',
+    uniformLabel: '01 / DIE MENSCHEN HINTER DER NAHT',
+    uniformTitle: 'Vertrautes Türkis.\nGemeinsamer Antrieb.',
+    uniformText:
+      'GAEAs bestehendes Team-Shirt hat einen hellen Türkiston, einen bequemen Rundhalsausschnitt und ein dezentes Brustlogo. In Workshops und auf Veranstaltungen begleitet es die Menschen, die gestalten und ihre Geschichte teilen.',
+    uniformCaptions: [
+      'Das GAEA-Team auf der Hanoi Giftshow 2025.',
+      'Das Team-Shirt bei einem Workshop.',
+    ],
+    merchLabel: '02 / KLEINE DINGE, BLEIBENDE GESCHICHTEN',
+    merchTitle: 'Ein Stück Geschichte\nfür unterwegs.',
+    merchText:
+      'Kartenetuis, kleine Taschen und Stoffaccessoires begleiten den Alltag. Kontrastierende Flächen, verspielte Drucke und die Spuren der Materialien geben den Geschenken ihren eigenen Charakter.',
+    merchCaptions: [
+      'Ein farbiges Kartenetui für unterwegs.',
+      'Illustrierte Täschchen aus der GAEA-Kollektion.',
+      'Stoffaccessoires und kleine Geschenke bei GAEA.',
+    ],
   },
 };

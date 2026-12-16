@@ -77,13 +77,9 @@ Vercel Hobby dành cho cá nhân/phi thương mại; xem [điều kiện gói](h
 
 Logo dùng lại hình máy khâu và địa cầu, dựng lại thành SVG từ hình tham chiếu đã đối chiếu; chưa phải file logo gốc lấy từ fanpage. Biểu tượng riêng ở `public/brand/gaea-machine.svg`, lockup ở `public/brand/gaea-logo.svg`. Phần chữ GAEA bằng vector; slogan dùng Arial/sans-serif, có thể outline trước khi in. Manrope và Inter được tự lưu trữ; license SIL OFL trong `public/brand/licenses/`.
 
-Ảnh fanpage: phần này đang chờ ảnh gốc hoặc nguồn Facebook có thể truy cập để thay thế. Không coi ảnh từ các bài viết bên ngoài là ảnh đã được xác minh thuộc fanpage. Lần cập nhật máy khâu không thay ảnh hiện tại bằng một nguồn khác chưa xác minh.
+Ảnh hiện tại lấy từ ZIP tư liệu GAEA được cung cấp trong workspace ngày 16/12/2026. Đã xem ảnh trước khi sử dụng: đồng phục áo thun xanh ngọc có logo ngực xuất hiện trong ảnh đội ngũ tại Hanoi Giftshow 2025 và workshop; merchandise gồm ví thẻ, túi nhỏ và phụ kiện vải. Không dựng mockup đồng phục thay cho mẫu đang có. Tên file nguồn được giữ trong `public/media-credits.json`; credit GAEA và liên kết fanpage đi cùng ảnh.
 
-Ảnh thật được tải từ GreenHub và Ngôi Sao Doanh Nhân, không phải tải trực tiếp từ fanpage. Credit đi cùng ảnh và có manifest trong `public/media-credits.json`. Nguồn công khai không tự xác lập quyền tái sử dụng thương mại; cần chủ ảnh/doanh nghiệp xác nhận trước phát hành kinh doanh. Ảnh được dùng làm tham chiếu hoạt động hiện có, không xác nhận danh mục mới hoặc tồn kho. Bản AI cũ đã được gỡ khỏi bản hiện tại.
-
-The Story Cut là minh họa SVG về nguyên lý góc cắt, không phải tồn kho hoặc công cụ báo giá. Material Story Card ghi rõ các trường chờ xác minh; không phải chứng nhận môi trường hoặc DPP được EU công nhận. Kiến trúc ba dòng, logo mới và bao bì là đề xuất. Bản Đức cần người bản ngữ duyệt trước phát hành thương mại.
-
-Nghiên cứu dựa trên brief khách hàng cập nhật, PDF 9 trang và nguồn công khai. Năm thành lập 2023, B2B và workshop được đối chiếu kỷ yếu Techfest 2024 cùng GI Accelerator 2025. “No Direct Foreign Marketing” được giữ đúng vai trò giả định nghiên cứu, không khẳng định tình trạng thực tế. Fanpage bị chặn qua công cụ, chưa đọc được toàn bộ nội dung. Chi tiết và nguồn trong `/research.html`.
+Nội dung công khai được biên tập thành ngôn ngữ thương hiệu trên cả EN/VI/DE, cẩm nang và trang câu chuyện/nguồn ảnh. Ghi chú về triển khai, nghiên cứu và phạm vi xác minh nằm tại [docs/implementation-notes.md](docs/implementation-notes.md).
 
 Form brief chỉ tạo file/copy trên trình duyệt, không gửi hoặc lưu dữ liệu. Khách chủ động mở fanpage để trao đổi; không có giá, MOQ, lịch workshop hoặc xác nhận đơn tự động. Không có CMS/backend. Chưa thực hiện clearance nhãn hiệu EU hoặc kiểm nghiệm vật liệu.
 

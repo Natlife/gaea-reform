@@ -427,6 +427,40 @@ export default function App() {
               </div>
             </div>
           )}
+          <div className="brand-application" id="uniform">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">{t.uniformLabel}</p>
+                <h3>{t.uniformTitle}</h3>
+              </div>
+              <p>{t.uniformText}</p>
+            </div>
+            <div className="uniform-gallery">
+              {[media.visitors, media.uniform].map((item, index) => (
+                <div key={item.src}>
+                  <Photo item={item} alt={t.uniformCaptions[index]} />
+                  <p className="application-caption">{t.uniformCaptions[index]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="brand-application" id="merchandise">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">{t.merchLabel}</p>
+                <h3>{t.merchTitle}</h3>
+              </div>
+              <p>{t.merchText}</p>
+            </div>
+            <div className="merch-gallery">
+              {[media.wallet, media.merchandise, media.accessories].map((item, index) => (
+                <div key={item.src}>
+                  <Photo item={item} alt={t.merchCaptions[index]} />
+                  <p className="application-caption">{t.merchCaptions[index]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
           <a
             className="brand-book-link text-link"
             href="/brand-book.html"
@@ -461,7 +495,7 @@ export default function App() {
                 </a>
               ))}
               <a className="source-link" href="/research.html" target="_blank" rel="noreferrer">
-                <span>GAEA / REBRAND RESEARCH</span>
+                <span>GAEA / UPCYCLING FROM WASTE</span>
                 <strong>{t.researchCta}</strong>
               </a>
             </details>
@@ -490,7 +524,7 @@ export default function App() {
             {t.researchCta}
           </a>
           <a href="#">{t.backTop}</a>
-          <span>© GAEA CONCEPT 2026</span>
+          <span>© GAEA 2026</span>
         </div>
       </footer>
       <div className="toast" role="status" aria-live="polite">

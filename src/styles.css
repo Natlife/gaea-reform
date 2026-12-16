@@ -860,6 +860,53 @@ svg {
 .story-card > .fine-print {
   font-size: 0.7rem;
 }
+.brand-application {
+  margin-top: 80px;
+  padding-top: 50px;
+  border-top: 1px solid var(--ink);
+}
+.brand-application h3 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  white-space: pre-line;
+  margin: 0;
+}
+.uniform-gallery,
+.merch-gallery {
+  display: grid;
+  gap: 24px;
+}
+.uniform-gallery {
+  grid-template-columns: 1.3fr 1fr;
+}
+.merch-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.brand-application .photo {
+  aspect-ratio: 4 / 3;
+}
+.brand-application .photo > img {
+  object-fit: contain;
+  background: #e9e9e2;
+}
+.application-caption {
+  font-size: 0.875rem;
+  margin: 14px 0 0;
+  line-height: 1.6;
+}
+@media (max-width: 650px) {
+  .uniform-gallery,
+  .merch-gallery {
+    grid-template-columns: 1fr;
+  }
+  .brand-application {
+    margin-top: 50px;
+    padding-top: 35px;
+  }
+}
 .signature-panel {
   display: grid;
   grid-template-columns: 1.5fr 1fr;

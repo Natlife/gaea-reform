@@ -1,38 +1,60 @@
 {
-  "reviewed_on": "2026-12-14",
+  "reviewed_on": "2026-12-16",
   "fanpage": "https://www.facebook.com/hiflexrecycle/",
-  "fanpage_access": "Direct inspection was blocked. These files were obtained from the publication sources below, not downloaded from the fanpage.",
-  "usage": "Research and rebranding proposal. Copyright remains with original rights holders. Public accessibility and attribution do not establish a commercial reuse licence; confirm rights before commercial release.",
   "photos": [
     {
-      "file": "/images/gaea/tote-thu-trang.jpg",
-      "credit": "Thu Trang / Ngôi Sao Doanh Nhân",
-      "page": "https://www.ngoisaodoanhnhan.vn/giu-lai-mot-phan-cu-de-may-nen-dieu-moi/",
-      "original": "https://ngoisaodoanhnhan.vn/wp-content/uploads/2026/03/image-4.jpeg"
+      "file": "/images/gaea/tote-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "760604271_1675543861246535_3306028194642537779_n.jpg"
     },
     {
-      "file": "/images/gaea/laptop-thu-trang.jpg",
-      "credit": "Thu Trang / Ngôi Sao Doanh Nhân",
-      "page": "https://www.ngoisaodoanhnhan.vn/giu-lai-mot-phan-cu-de-may-nen-dieu-moi/",
-      "original": "https://ngoisaodoanhnhan.vn/wp-content/uploads/2026/03/image-2.jpeg"
+      "file": "/images/gaea/work-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "622365071_1507929741341282_2823711614690598625_n.jpg"
     },
     {
-      "file": "/images/gaea/visitors-gaea.jpg",
-      "credit": "GAEA / Ngôi Sao Doanh Nhân",
-      "page": "https://www.ngoisaodoanhnhan.vn/giu-lai-mot-phan-cu-de-may-nen-dieu-moi/",
-      "original": "https://ngoisaodoanhnhan.vn/wp-content/uploads/2026/03/image-5.jpeg"
+      "file": "/images/gaea/team-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "605305727_1479161880884735_5627841416034038301_n.jpg"
     },
     {
-      "file": "/images/gaea/workshop-greenhub.jpg",
-      "credit": "GreenHub",
-      "page": "https://greenhub.org.vn/workshop-hoi-sinh-vai-bat-va-hon-the-nua-trai-nghiem-dang-nho-tai-gaea-upcycle",
-      "original": "https://cdn4049.cdn4s7.io.vn/media/upload-files/anh-bai-viet/thang-04-2025/gaea-workshop-recyle-14-03-25/484034286_645113824930489_3787033598154919562_n.jpg"
+      "file": "/images/gaea/workshop-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "702539229_1606347381499517_9086105129070856799_n.jpg"
     },
     {
-      "file": "/images/gaea/studio-greenhub.jpg",
-      "credit": "GreenHub",
-      "page": "https://greenhub.org.vn/workshop-hoi-sinh-vai-bat-va-hon-the-nua-trai-nghiem-dang-nho-tai-gaea-upcycle",
-      "original": "https://cdn4049.cdn4s7.io.vn/media/upload-files/anh-bai-viet/thang-04-2025/gaea-workshop-recyle-14-03-25/484813288_645113874930484_4739871025039479891_n.jpg"
+      "file": "/images/gaea/making-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "503847796_1292164966251095_6385380315836530069_n.jpg"
+    },
+    {
+      "file": "/images/gaea/uniform-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "702539236_1606347388166183_8241838655053765426_n.jpg"
+    },
+    {
+      "file": "/images/gaea/wallet-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "615883747_1493798606087729_560996417661963864_n.jpg"
+    },
+    {
+      "file": "/images/gaea/merchandise-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "696133460_1598399305627658_4439115779909737308_n.jpg"
+    },
+    {
+      "file": "/images/gaea/accessories-gaea.jpg",
+      "credit": "GAEA",
+      "page": "https://www.facebook.com/hiflexrecycle/",
+      "supplied_file": "927679510_1824005159733737_1464758282341534198_n.jpg"
     }
   ]
 }

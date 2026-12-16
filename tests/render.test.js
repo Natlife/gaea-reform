@@ -28,11 +28,15 @@ test('The full page renders all customer journeys in EN, VI and DE', async (cont
       'story',
       'passport',
       'brand',
+      'uniform',
+      'merchandise',
     ])
       assert.ok(html.includes(`id="${id}"`), `${language}: ${id}`);
     for (const name of lineNames) assert.ok(html.includes(name), name);
     assert.ok(html.includes(copy[language].hero[0]));
-    assert.ok(html.includes('/images/gaea/workshop-greenhub.jpg'));
+    assert.ok(html.includes('/images/gaea/workshop-gaea.jpg'));
+    assert.ok(html.includes('/images/gaea/uniform-gaea.jpg'));
+    assert.ok(html.includes('/images/gaea/merchandise-gaea.jpg'));
     assert.ok(html.includes('https://www.facebook.com/hiflexrecycle/'));
     assert.doesNotMatch(html, /gaea-hero\.png|RE:FORM/);
   }
