@@ -15,6 +15,10 @@ function fixture(reduced = false) {
       contains(name) {
         return this.values.has(name);
       },
+      toggle(name, force) {
+        if (force) this.values.add(name);
+        else this.values.delete(name);
+      },
     },
     style: {
       values: new Map(),
@@ -153,4 +157,23 @@ test('Reduced motion stays visible and responds to preference changes without le
   assert.equal(f.listeners.size, 0);
   stop();
   assert.equal(f.preference.listener, null);
+});
+
+test('The motion control can explicitly enable animation despite a reduced-motion system preference', () => {
+  const f = fixture(true);
+  const states = [];
+  const stop = setupScrollMotion(f.root, f.view, 'full', (enabled) => states.push(enabled));
+  assert.equal(f.root.classList.contains('motion-ready'), true);
+  assert.equal(f.root.classList.contains('motion-full'), true);
+  f.preference.listener();
+  assert.deepEqual(states, [true, true]);
+  stop();
+  assert.equal(f.root.classList.contains('motion-ready'), false);
+  assert.equal(f.root.classList.contains('motion-full'), false);
+  const normal = fixture();
+  const stopReduced = setupScrollMotion(normal.root, normal.view, 'reduced', (enabled) => {
+    assert.equal(enabled, false);
+  });
+  assert.equal(normal.observers.length, 0);
+  stopReduced();
 });

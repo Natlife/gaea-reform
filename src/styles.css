@@ -775,6 +775,8 @@ svg {
   inset: 0;
   opacity: 0;
   pointer-events: none;
+}
+.motion-ready .story-image {
   transition: opacity 650ms ease;
 }
 .story-image[data-active='true'] {
@@ -2388,75 +2390,89 @@ dialog::backdrop {
   padding: 0.05em 0.08em 0.12em 0;
   margin-bottom: -0.12em;
 }
+.motion-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--paper);
+  box-shadow: 0 4px 20px #12323418;
+  font-size: 0.75rem;
+}
 .kinetic-line > span {
   display: block;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .motion-ready
-    .motion-reveal:not(.photo):not(.kinetic-heading):not(.is-revealed):not(:focus-within) {
-    opacity: 0;
-    transform: translate3d(0, 48px, 0);
+.motion-ready
+  .motion-reveal:not(.photo):not(.kinetic-heading):not(.is-revealed):not(:focus-within) {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+.motion-ready .motion-reveal.is-revealed:not(.photo):not(.kinetic-heading) {
+  animation: gaea-fade-up 1050ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both;
+}
+.motion-ready .photo.motion-reveal {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+.motion-ready .photo.motion-reveal:not(.is-revealed):not(:focus-within) {
+  clip-path: inset(0 0 100% 0);
+}
+.motion-ready .photo.motion-reveal.is-revealed {
+  animation: gaea-image-reveal 1400ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+.motion-ready .kinetic-heading.motion-reveal {
+  opacity: 1;
+  transform: none;
+}
+.motion-ready .kinetic-heading.is-revealed .kinetic-line > span {
+  animation: gaea-line-reveal 1200ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms) both;
+}
+.motion-ready .kinetic-heading:not(.is-revealed) .kinetic-line > span {
+  transform: translate3d(0, 110%, 0);
+  opacity: 0;
+}
+.motion-ready [data-parallax] .photo > img {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.18);
+}
+.motion-ready .hero-note {
+  transform: translate3d(0, calc(var(--parallax-y, 0px) * -0.6), 0) rotate(5deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .motion-ready .collection-card .photo > img,
+  .motion-ready .merch-gallery .photo > img {
+    transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .motion-ready .motion-reveal.is-revealed:not(.photo):not(.kinetic-heading) {
-    animation: gaea-fade-up 1050ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both;
+  .motion-ready .collection-card:hover .photo > img,
+  .motion-ready .merch-gallery .photo:hover > img {
+    transform: scale(1.075);
   }
-  .motion-ready .photo.motion-reveal {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0 0 0 0);
+}
+@media (min-width: 901px) {
+  .motion-ready .story > div:first-child {
+    position: sticky;
+    top: 110px;
+    align-self: start;
   }
-  .motion-ready .photo.motion-reveal:not(.is-revealed):not(:focus-within) {
-    clip-path: inset(0 0 100% 0);
+  .motion-ready .story-step {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px 0;
   }
-  .motion-ready .photo.motion-reveal.is-revealed {
-    animation: gaea-image-reveal 1400ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+  .motion-ready .story-step:first-child {
+    padding-top: 0;
   }
-  .motion-ready .kinetic-heading.motion-reveal {
-    opacity: 1;
-    transform: none;
-  }
-  .motion-ready .kinetic-heading.is-revealed .kinetic-line > span {
-    animation: gaea-line-reveal 1200ms cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0ms) both;
-  }
-  .motion-ready .kinetic-heading:not(.is-revealed) .kinetic-line > span {
-    transform: translate3d(0, 110%, 0);
-    opacity: 0;
-  }
-  .motion-ready [data-parallax] .photo > img {
-    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.18);
-  }
-  .motion-ready .hero-note {
-    transform: translate3d(0, calc(var(--parallax-y, 0px) * -0.6), 0) rotate(5deg);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .collection-card .photo > img,
-    .merch-gallery .photo > img {
-      transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .collection-card:hover .photo > img,
-    .merch-gallery .photo:hover > img {
-      transform: scale(1.075);
-    }
-  }
-  @media (min-width: 901px) {
-    .motion-ready .story > div:first-child {
-      position: sticky;
-      top: 110px;
-      align-self: start;
-    }
-    .motion-ready .story-step {
-      min-height: 65vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 45px 0;
-    }
-    .motion-ready .story-step:first-child {
-      padding-top: 0;
-    }
-    .motion-ready .story-step:last-child {
-      padding-bottom: 0;
-    }
+  .motion-ready .story-step:last-child {
+    padding-bottom: 0;
   }
 }
 @keyframes gaea-fade-up {
@@ -2491,9 +2507,9 @@ dialog::backdrop {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *:before,
-  *:after {
+  *:not(.motion-full, .motion-full *),
+  *:not(.motion-full, .motion-full *):before,
+  *:not(.motion-full, .motion-full *):after {
     animation: none !important;
     transition: none !important;
   }
@@ -2516,6 +2532,7 @@ dialog::backdrop {
     padding: 20px 0;
   }
   .site-header,
+  .motion-toggle,
   .announcement,
   .button-row,
   .tabs,
