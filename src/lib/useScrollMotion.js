@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 const revealSelector = [
   '.hero-copy > .eyebrow',
@@ -117,29 +117,17 @@ function enableMotion(root, view) {
   };
 }
 
-export function setupScrollMotion(root, view, mode = 'auto', onChange = () => {}) {
-  const preference = view.matchMedia('(prefers-reduced-motion: reduce)');
-  let stop = () => {};
-  const sync = () => {
-    stop();
-    const enabled = mode === 'full' || (mode === 'auto' && !preference.matches);
-    root.classList.toggle('motion-full', mode === 'full');
-    stop = enabled ? enableMotion(root, view) : () => {};
-    onChange(enabled);
-  };
-  sync();
-  preference.addEventListener('change', sync);
+export function setupScrollMotion(root, view) {
+  root.classList.add('motion-full');
+  const stop = enableMotion(root, view);
   return () => {
     stop();
     root.classList.remove('motion-full');
-    preference.removeEventListener('change', sync);
   };
 }
 
 export function useScrollMotion() {
   const root = useRef(null);
-  const [mode, setMode] = useState('auto');
-  const [enabled, setEnabled] = useState(null);
-  useEffect(() => setupScrollMotion(root.current, window, mode, setEnabled), [mode]);
-  return { root, enabled, toggle: () => setMode(enabled ? 'reduced' : 'full') };
+  useEffect(() => setupScrollMotion(root.current, window), []);
+  return root;
 }

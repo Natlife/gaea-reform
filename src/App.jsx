@@ -37,7 +37,7 @@ function Photo({ item, alt, className = '', eager = false }) {
 }
 
 export default function App() {
-  const motion = useScrollMotion();
+  const motionRoot = useScrollMotion();
   const [lang, setLang] = useState(() => getInitialLanguage(location.search));
   const [menu, setMenu] = useState(false),
     [line, setLine] = useState(() => getInitialProductLine(location.search)),
@@ -152,18 +152,7 @@ export default function App() {
           </button>
         </div>
       </header>
-      {motion.enabled !== null && (
-        <button
-          className="motion-toggle"
-          type="button"
-          aria-pressed={motion.enabled}
-          onClick={motion.toggle}
-        >
-          <span aria-hidden="true">{motion.enabled ? 'Ⅱ' : '▷'}</span>
-          {motion.enabled ? t.motionReduce : t.motionEnable}
-        </button>
-      )}
-      <main id="main" ref={motion.root}>
+      <main id="main" ref={motionRoot}>
         <section className="hero">
           <div className="hero-copy">
             <p className="eyebrow">{t.heroLabel}</p>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupScrollMotion } from '../src/lib/useScrollMotion.js';
 
-function fixture(reduced = false) {
+function fixture() {
   const element = (top = 100, height = 200) => ({
     classList: {
       values: new Set(),
@@ -14,10 +14,6 @@ function fixture(reduced = false) {
       },
       contains(name) {
         return this.values.has(name);
-      },
-      toggle(name, force) {
-        if (force) this.values.add(name);
-        else this.values.delete(name);
       },
     },
     style: {
@@ -49,15 +45,6 @@ function fixture(reduced = false) {
         '[data-story-image]': images,
       })[selector] || targets,
   });
-  const preference = {
-    matches: reduced,
-    addEventListener(name, handler) {
-      this.listener = handler;
-    },
-    removeEventListener() {
-      this.listener = null;
-    },
-  };
   const observers = [];
   class Observer {
     constructor(callback) {
@@ -81,7 +68,6 @@ function fixture(reduced = false) {
   const view = {
     innerHeight: 800,
     innerWidth: 1200,
-    matchMedia: () => preference,
     IntersectionObserver: Observer,
     MutationObserver: Observer,
     addEventListener: (name, callback, options) => listeners.set(name, { callback, options }),
@@ -97,7 +83,7 @@ function fixture(reduced = false) {
     frames.clear();
     pending.forEach((callback) => callback());
   };
-  return { root, view, targets, preference, observers, listeners, frames, flush, images, layer };
+  return { root, view, targets, observers, listeners, frames, flush, images, layer };
 }
 
 test('Scroll effects reveal once, discover new tab content and share a single frame', () => {
@@ -142,38 +128,26 @@ test('Scroll effects reveal once, discover new tab content and share a single fr
   assert.equal(f.root.classList.contains('motion-ready'), false);
 });
 
-test('Reduced motion stays visible and responds to preference changes without leaking listeners', () => {
-  const f = fixture(true);
+test('Motion starts automatically and cleans up without requiring a preference control', () => {
+  const f = fixture();
   const stop = setupScrollMotion(f.root, f.view);
-  assert.equal(f.observers.length, 0);
-  assert.equal(f.root.classList.contains('motion-ready'), false);
-  f.preference.matches = false;
-  f.preference.listener();
-  assert.equal(f.root.classList.contains('motion-ready'), true);
-  f.preference.matches = true;
-  f.preference.listener();
-  assert.equal(f.root.classList.contains('motion-ready'), false);
-  assert.ok(f.targets.every((target) => !target.classList.contains('motion-reveal')));
-  assert.equal(f.listeners.size, 0);
-  stop();
-  assert.equal(f.preference.listener, null);
-});
-
-test('The motion control can explicitly enable animation despite a reduced-motion system preference', () => {
-  const f = fixture(true);
-  const states = [];
-  const stop = setupScrollMotion(f.root, f.view, 'full', (enabled) => states.push(enabled));
   assert.equal(f.root.classList.contains('motion-ready'), true);
   assert.equal(f.root.classList.contains('motion-full'), true);
-  f.preference.listener();
-  assert.deepEqual(states, [true, true]);
   stop();
   assert.equal(f.root.classList.contains('motion-ready'), false);
   assert.equal(f.root.classList.contains('motion-full'), false);
-  const normal = fixture();
-  const stopReduced = setupScrollMotion(normal.root, normal.view, 'reduced', (enabled) => {
-    assert.equal(enabled, false);
-  });
-  assert.equal(normal.observers.length, 0);
-  stopReduced();
+  assert.ok(f.targets.every((target) => !target.classList.contains('motion-reveal')));
+  assert.equal(f.listeners.size, 0);
+});
+
+test('Browsers without observers keep content visible', () => {
+  const f = fixture();
+  delete f.view.IntersectionObserver;
+  const stop = setupScrollMotion(f.root, f.view);
+  assert.equal(f.root.classList.contains('motion-ready'), false);
+  assert.equal(f.observers.length, 0);
+  assert.equal(f.listeners.size, 0);
+  assert.ok(f.targets.every((target) => !target.classList.contains('motion-reveal')));
+  stop();
+  assert.equal(f.root.classList.contains('motion-full'), false);
 });

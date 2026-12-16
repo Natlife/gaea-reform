@@ -104,8 +104,6 @@ export const sources = [
 export const copy = {
   en: {
     announcement: 'GAEA · Vietnamese craft. New possibilities.',
-    motionEnable: 'Enable motion',
-    motionReduce: 'Reduce motion',
     nav: ['Collections', 'For businesses', 'Workshops', 'Our story', 'Brand world'],
     menu: 'Menu',
     close: 'Close',
@@ -276,8 +274,6 @@ export const copy = {
   },
   vi: {
     announcement: 'GAEA · Tay nghề Việt. Những khả năng mới.',
-    motionEnable: 'Bật chuyển động',
-    motionReduce: 'Giảm chuyển động',
     nav: ['Dòng sản phẩm', 'Doanh nghiệp', 'Workshop', 'Câu chuyện', 'Nhận diện'],
     menu: 'Menu',
     close: 'Đóng',
@@ -441,8 +437,6 @@ export const copy = {
   },
   de: {
     announcement: 'GAEA · Vietnamesisches Handwerk. Neue Möglichkeiten.',
-    motionEnable: 'Animationen aktivieren',
-    motionReduce: 'Animationen reduzieren',
     nav: ['Kollektionen', 'Für Unternehmen', 'Workshops', 'Unsere Geschichte', 'Markenwelt'],
     menu: 'Menü',
     close: 'Schließen',

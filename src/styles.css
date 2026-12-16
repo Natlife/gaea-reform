@@ -148,7 +148,7 @@ svg {
   flex-wrap: wrap;
 }
 .section {
-  padding: 100px 6.5%;
+  padding: 80px 6.5%;
 }
 .section-heading {
   display: flex;
@@ -758,10 +758,10 @@ svg {
   color: #4d6663;
 }
 .story-step > p + p {
-  margin-top: 22px;
+  margin-top: 18px;
 }
 .story-step + .story-step {
-  padding-top: 36px;
+  padding-top: 28px;
 }
 .story-images {
   position: relative;
@@ -1388,7 +1388,7 @@ dialog::backdrop {
     gap: 10px;
   }
   .section {
-    padding: 85px 5.5%;
+    padding: 72px 5.5%;
   }
   .hero-copy {
     padding-left: 5.5vw;
@@ -2390,22 +2390,6 @@ dialog::backdrop {
   padding: 0.05em 0.08em 0.12em 0;
   margin-bottom: -0.12em;
 }
-.motion-toggle {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 15;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  background: var(--paper);
-  box-shadow: 0 4px 20px #12323418;
-  font-size: 0.75rem;
-}
 .kinetic-line > span {
   display: block;
 }
@@ -2460,19 +2444,6 @@ dialog::backdrop {
     position: sticky;
     top: 110px;
     align-self: start;
-  }
-  .motion-ready .story-step {
-    min-height: 65vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 45px 0;
-  }
-  .motion-ready .story-step:first-child {
-    padding-top: 0;
-  }
-  .motion-ready .story-step:last-child {
-    padding-bottom: 0;
   }
 }
 @keyframes gaea-fade-up {
@@ -2532,7 +2503,6 @@ dialog::backdrop {
     padding: 20px 0;
   }
   .site-header,
-  .motion-toggle,
   .announcement,
   .button-row,
   .tabs,
