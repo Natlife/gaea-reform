@@ -4,7 +4,7 @@
 
 Chín ảnh dùng trong website được chép từ `drive-download-20261216T022305Z-1-001.zip` do người dùng cung cấp trong workspace. Đã xem ảnh tổng hợp và ảnh đội ngũ ở kích thước đầy đủ. Ảnh gian hàng có bảng GAEA, Hanoi Giftshow 2025 và áo xanh ngọc với logo ngực; ảnh workshop có cùng mẫu áo. Website thể hiện mẫu đang có, không tạo đồng phục mới.
 
-Manifest công khai ghi tên file nguồn và nguồn GAEA/fanpage. Không gán các ảnh này là tải bằng công cụ từ Facebook. Bản HTML công khai của fanpage đã truy cập được ngày 16/12 nhưng không dùng để suy ra nội dung bài đăng, ngày chụp hay quyền ảnh chưa kiểm chứng. Các ảnh từ GreenHub và Ngôi Sao Doanh Nhân trước đây đã được thay khỏi giao diện. Nguồn công khai không tự xác lập giấy phép thương mại; chủ dự án quản lý quyền sử dụng tư liệu.
+Manifest công khai ghi tên ZIP, tên file nguồn và credit GAEA/fanpage. Đã đối chiếu SHA-256: cả chín ảnh khớp nguyên bản trong ZIP. Năm ảnh cũ từ GreenHub và Ngôi Sao Doanh Nhân đã được gỡ khỏi thư mục public; bản build chỉ chứa ảnh từ ZIP GAEA. Kiểm tra tự động đối chiếu thư mục ảnh với manifest để phát hiện ảnh ngoài danh mục.
 
 ## Nội dung và chức năng
 

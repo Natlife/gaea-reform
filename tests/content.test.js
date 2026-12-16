@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { copy, palette, sources, media, lineNames } from '../src/content.js';
 
 test('All languages have the same complete content structure', () => {
@@ -37,6 +37,14 @@ test('Brand colors follow the brief, references use HTTPS, and assets exist', ()
     assert.ok(photo.credit.length > 0);
   }
   const credits = JSON.parse(readFileSync('public/media-credits.json', 'utf8'));
+  assert.deepEqual(
+    readdirSync('public/images', { recursive: true })
+      .filter((file) => /\.(jpe?g|png|webp|avif|gif)$/i.test(file))
+      .map((file) => `/images/${file.replaceAll('\\', '/')}`)
+      .sort(),
+    credits.photos.map((photo) => photo.file).sort(),
+    'Only photos from the supplied GAEA collection should ship in the build',
+  );
   for (const photo of Object.values(media))
     assert.ok(
       credits.photos.some((item) => item.file === photo.src && item.page === photo.url),

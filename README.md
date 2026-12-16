@@ -49,10 +49,10 @@ src/
   styles.css               Nhận diện và responsive
 public/
   brand/                   Logo, font tài liệu và license OFL
-  images/gaea/             Ảnh GAEA từ các nguồn xuất bản có credit
-  media-credits.json       File, URL gốc, credit và giới hạn quyền ảnh
+  images/gaea/             Ảnh từ ZIP tư liệu GAEA người dùng cung cấp
+  media-credits.json       File ảnh, tên file trong ZIP và credit GAEA
   brand-book.html          Cẩm nang biểu đạt, có thể đọc/in/lưu PDF
-  research.html            Đánh giá PDF và nghiên cứu có nguồn
+  research.html            Câu chuyện thương hiệu và nguồn ảnh
   editorial.css            Giao diện hai tài liệu
 tests/                     Test dữ liệu, URL, brief, React render và HTTP
 vite.config.js             React plugin cho Vite
