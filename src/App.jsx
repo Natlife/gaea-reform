@@ -398,7 +398,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-          ) : (
+          ) : brandTab === 2 ? (
             <div className="packaging-panel">
               <div className="packaging-mockup">
                 <div className="sleeve">
@@ -426,8 +426,8 @@ export default function App() {
                 <p className="fine-print">{t.packagingNote}</p>
               </div>
             </div>
-          )}
-          <div className="brand-application" id="uniform">
+          ) : null}
+          <div className="brand-application" id="uniform" hidden={brandTab !== 3}>
             <div className="section-heading">
               <div>
                 <p className="eyebrow">{t.uniformLabel}</p>
@@ -444,7 +444,7 @@ export default function App() {
               ))}
             </div>
           </div>
-          <div className="brand-application" id="merchandise">
+          <div className="brand-application" id="merchandise" hidden={brandTab !== 4}>
             <div className="section-heading">
               <div>
                 <p className="eyebrow">{t.merchLabel}</p>

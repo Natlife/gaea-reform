@@ -861,9 +861,7 @@ svg {
   font-size: 0.7rem;
 }
 .brand-application {
-  margin-top: 80px;
-  padding-top: 50px;
-  border-top: 1px solid var(--ink);
+  margin-top: 38px;
 }
 .brand-application h3 {
   font-family: Manrope, sans-serif;
@@ -901,10 +899,6 @@ svg {
   .uniform-gallery,
   .merch-gallery {
     grid-template-columns: 1fr;
-  }
-  .brand-application {
-    margin-top: 50px;
-    padding-top: 35px;
   }
 }
 .signature-panel {

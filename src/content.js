@@ -212,7 +212,7 @@ export const copy = {
     brandTitle: 'A brighter signature.\nA familiar purpose.',
     brandText:
       'A sewing machine, a globe and a turquoise thread. An identity that connects Vietnamese craft with new horizons.',
-    brandTabs: ['Signature', 'Colors', 'Packaging'],
+    brandTabs: ['Signature', 'Colors', 'Packaging', 'Team uniform', 'Merchandise'],
     brandLogoText:
       'The sewing machine stands for craft; the globe opens the story to the world. One GAEA signature connects Everyday, Work and Collective.',
     brandLogoCta: 'Download the logo',
@@ -371,7 +371,7 @@ export const copy = {
     brandTitle: 'Dấu ấn tươi mới.\nMục đích thân quen.',
     brandText:
       'Máy khâu, địa cầu và một sợi chỉ xanh ngọc. Dấu ấn kết nối tay nghề Việt với những hành trình mới.',
-    brandTabs: ['Dấu ấn', 'Màu sắc', 'Bao bì'],
+    brandTabs: ['Dấu ấn', 'Màu sắc', 'Bao bì', 'Đồng phục', 'Merchandise'],
     brandLogoText:
       'Máy khâu đại diện cho tay nghề; địa cầu mở câu chuyện ra thế giới. Một dấu ấn GAEA xuyên suốt Everyday, Work và Collective.',
     brandLogoCta: 'Tải logo',
@@ -538,7 +538,7 @@ export const copy = {
     brandTitle: 'Ein frisches Zeichen.\nEin vertrauter Antrieb.',
     brandText:
       'Eine Nähmaschine, ein Globus und ein türkisfarbener Faden. Eine Identität, die vietnamesisches Handwerk mit neuen Horizonten verbindet.',
-    brandTabs: ['Signatur', 'Farben', 'Verpackung'],
+    brandTabs: ['Signatur', 'Farben', 'Verpackung', 'Teamkleidung', 'Merchandise'],
     brandLogoText:
       'Die Nähmaschine steht für Handwerk, der Globus öffnet die Geschichte zur Welt. Eine GAEA-Signatur verbindet Everyday, Work und Collective.',
     brandLogoCta: 'Logo herunterladen',
